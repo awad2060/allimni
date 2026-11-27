@@ -1,0 +1,7 @@
+node_modules/
+android/
+*.keystore
+*.jks
+__pycache__/
+tools/تجربة الصوت/
+www/_*.html

@@ -1,0 +1,21 @@
+{
+  "name": "allimni",
+  "version": "1.0.0",
+  "private": true,
+  "description": "علّمني — تطبيق أطفال: عربي وEnglish وحساب",
+  "scripts": {
+    "android:add": "cap add android",
+    "android:icons": "capacitor-assets generate --android",
+    "android:sync": "cap sync android",
+    "android:open": "cap open android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.2",
+    "@capacitor/core": "8.6.2",
+    "@capacitor-community/text-to-speech": "8.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "4.0.0",
+    "@capacitor/cli": "8.6.2"
+  }
+}
