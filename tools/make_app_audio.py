@@ -85,21 +85,30 @@ def main():
     if args.only:
         todo = todo[: args.only]
 
-    chars = sum(len(pron.get(c["key"], c["text"])) for c in todo)
+    def spoken(c):   # pronounce.json: "نص" أو {"text": ..., "model": ...} أو {"recorded": true}
+        p = pron.get(c["key"], c["text"])
+        return (p.get("text") or c["text"]) if isinstance(p, dict) else p
+
+    def model_for(c, s):
+        p = pron.get(c["key"])
+        return p.get("model") if isinstance(p, dict) and p.get("model") else s["model_id"]
+
+    todo = [c for c in todo if not (isinstance(pron.get(c["key"]), dict) and pron[c["key"]].get("recorded"))]
+    chars = sum(len(spoken(c)) for c in todo)
     print(f"المقاطع الناقصة: {len(todo)}  |  الحروف (التكلفة): {chars}")
     if args.dry_run or not todo:
         for c in todo[:40]:
-            print("  🔊", pron.get(c["key"], c["text"]), "   ", c["group"])
+            print("  🔊", spoken(c), "   ", c["group"])
         if len(todo) > 40:
             print(f"  … و{len(todo) - 40} كمان")
         return
 
     s = m.load_settings()
     for n, c in enumerate(todo, 1):
-        text = pron.get(c["key"], c["text"])
+        text = spoken(c)
         print(f"[{n}/{len(todo)}] {text}")
         name = file_name(c["key"])
-        (AUDIO / name).write_bytes(tts(text, s))
+        (AUDIO / name).write_bytes(tts(text, {**s, "model_id": model_for(c, s)}))
         manifest[c["key"]] = name
         man_file.write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"\nتم ✅  {len(todo)} مقطع في {AUDIO}")

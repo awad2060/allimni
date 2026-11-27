@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>محرر أصوات علّمني</title>
+<style>
+  :root { --bg: #fff1e6; --paper: #fffaf6; --ink: #3a2b4a; --muted: #7a6681; --line: #f0d6c4; --brand: #7b3fe4; --ok: #1f8a72; --bad: #d62839; --warm: #e8693a }
+  * { box-sizing: border-box }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Tahoma, "Segoe UI", sans-serif }
+  header { position: sticky; top: 0; z-index: 5; background: var(--brand); color: #fff; padding: 12px 18px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center }
+  header h1 { margin: 0; font-size: 1.35rem }
+  header input, header select { font: inherit; border: 0; border-radius: 10px; padding: 6px 10px; min-width: 0 }
+  header input { flex: 1 1 180px }
+  .count { font-size: .95rem; opacity: .9 }
+  main { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 18px; padding: 18px; max-width: 1300px; margin: 0 auto }
+  @media (max-width: 900px) { main { grid-template-columns: 1fr } }
+  .list { display: flex; flex-direction: column; gap: 6px }
+  .g { margin: 14px 0 4px; font-weight: 700; color: var(--muted) }
+  .row { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 10px; background: var(--paper); border: 2px solid transparent; border-radius: 14px; padding: 6px 12px; cursor: pointer }
+  .row:hover { border-color: var(--line) }
+  .row.sel { border-color: var(--brand) }
+  .row b { font-size: 1.6rem; line-height: 1.4 }
+  .row .tag { font-size: .8rem; background: #efe7ff; color: var(--brand); border-radius: 999px; padding: 0 8px }
+  .row .tag.rec { background: #ffe6d9; color: var(--warm) }
+  .row button { font-size: 1.1rem }
+  button, .btn { font: 700 1rem Tahoma, sans-serif; border: 0; border-radius: 12px; padding: 9px 14px; background: #fff; color: var(--ink); box-shadow: 0 3px 0 rgba(122,72,40,.15); cursor: pointer }
+  button:disabled { opacity: .45; cursor: default }
+  .go { background: var(--ok); color: #fff } .pri { background: var(--brand); color: #fff }
+  aside { position: sticky; top: 76px; align-self: start; background: var(--paper); border-radius: 20px; padding: 18px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 6px 0 rgba(122,72,40,.1) }
+  aside h2 { margin: 0; font-size: 2.6rem; text-align: center; line-height: 1.4 }
+  aside label { font-weight: 700; font-size: .95rem }
+  aside input[type=text], aside select { width: 100%; font: 1.5rem Tahoma, sans-serif; border: 2px solid var(--line); border-radius: 12px; padding: 6px 10px }
+  aside select { font-size: 1rem }
+  .bar { display: flex; flex-wrap: wrap; gap: 8px }
+  .msg { min-height: 1.6em; font-weight: 700 } .msg.bad { color: var(--bad) } .msg.ok { color: var(--ok) }
+  .tips { background: #fff4d6; border-radius: 14px; padding: 10px 14px; font-size: .92rem }
+  .tips ul { margin: 4px 0 0; padding-inline-start: 18px }
+  .empty { color: var(--muted); text-align: center; padding: 30px }
+</style>
+</head>
+<body>
+<header>
+  <h1>محرر أصوات «علّمني»</h1>
+  <input id="q" type="search" placeholder="دوّر على حرف أو كلمة… مثلاً جمل">
+  <select id="grp"><option value="">كل الأجزاء</option></select>
+  <span class="count" id="count"></span>
+</header>
+<main>
+  <section class="list" id="list"><p class="empty">بيحمّل…</p></section>
+  <aside id="ed">
+    <p class="empty">اختار صوت من القائمة عشان تعدّله</p>
+  </aside>
+</main>
+
+<template id="edT">
+  <h2 id="eText"></h2>
+  <div class="bar"><button id="eCur">▶ الصوت الحالي</button></div>
+  <div>
+    <label for="eSay">النطق اللي يتبعت لصوت أم ترتيل</label>
+    <input type="text" id="eSay" dir="auto">
+  </div>
+  <div>
+    <label for="eModel">الموديل</label>
+    <select id="eModel"></select>
+  </div>
+  <div class="bar">
+    <button class="pri" id="eTry">🔊 جرّب</button>
+    <button class="go" id="eSave" disabled>✓ احفظ اللي سمعته</button>
+  </div>
+  <div class="bar">
+    <button id="eRec">🎙 سجّل بصوتك</button>
+    <label class="btn" for="eFile">📁 ملف صوت</label><input type="file" id="eFile" accept="audio/*" hidden>
+  </div>
+  <div class="msg" id="eMsg"></div>
+  <div class="tips">
+    <b>أفكار لتظبيط النطق:</b>
+    <ul>
+      <li>شكّل الكلمة كاملة: <code>جَمَلٌ</code> بدل <code>جمل</code>.</li>
+      <li>الجيم المعطّشة: جرّب موديل <code>eleven_multilingual_v2</code>، فهو أقرب للفصحى. أو اكتبها بكلمة فصحى أطول، مثلاً <code>جَمَلٌ كَبِيرٌ</code>، وبعدين اقص منها.</li>
+      <li>الخاء المفخّمة: شكّلها <code>خَرُوفٌ</code>. ولو لسه خفيفة جرّب <code>خَاءْ</code> بسكون في الآخر.</li>
+      <li>كل «جرّب» بيطلّع نسخة مختلفة شوية. جرّب كذا مرة واحفظ أحسن واحدة.</li>
+      <li>كل تجربة بتصرف حروف قليلة من رصيد ElevenLabs.</li>
+    </ul>
+  </div>
+</template>
+
+<script>
+const $ = s => document.querySelector(s);
+let DATA = { clips: [] }, cur = null, pending = null, rec = null, player = new Audio();
+const toB64 = blob => new Promise(r => { const fr = new FileReader(); fr.onload = () => r(fr.result.split(',')[1]); fr.readAsDataURL(blob) });
+function play(src) { try { player.pause(); player = new Audio(src); player.play() } catch {} }
+function msg(t, kind) { const m = $('#eMsg'); if (m) { m.textContent = t; m.className = 'msg ' + (kind || '') } }
+
+async function load() {
+  DATA = await (await fetch('/api/clips')).json();
+  const groups = [...new Set(DATA.clips.map(c => c.group))];
+  if ($('#grp').options.length === 1) groups.forEach(g => $('#grp').add(new Option(g, g)));
+  draw();
+}
+function label(c) { return c.text === '__dedication' ? 'رسالة الإهداء' : c.text }
+function draw() {
+  const q = $('#q').value.trim(), g = $('#grp').value;
+  const list = DATA.clips.filter(c => (!g || c.group === g) && (!q || c.text.includes(q) || (c.say || '').includes(q)));
+  $('#count').textContent = list.length + ' صوت';
+  const box = $('#list'); box.innerHTML = '';
+  let last = '';
+  for (const c of list) {
+    if (c.group !== last) { last = c.group; const h = document.createElement('div'); h.className = 'g'; h.textContent = c.group; box.appendChild(h) }
+    const r = document.createElement('div'); r.className = 'row' + (cur && cur.key === c.key ? ' sel' : '');
+    const tag = c.model === '' && !c.say ? '' : c.say ? `<span class="tag">نطق: ${c.say}</span>` : '';
+    r.innerHTML = `<b dir="auto">${label(c)}</b><span>${tag}${c.file ? '' : '<span class="tag rec">مفيش صوت</span>'}</span><button title="اسمع">▶</button>`;
+    r.querySelector('button').onclick = e => { e.stopPropagation(); if (c.file) play('/audio/' + encodeURIComponent(c.file)) };
+    r.onclick = () => open(c);
+    box.appendChild(r);
+  }
+  if (!list.length) box.innerHTML = '<p class="empty">مفيش نتايج</p>';
+}
+function open(c) {
+  cur = c; pending = null;
+  const ed = $('#ed'); ed.innerHTML = ''; ed.appendChild($('#edT').content.cloneNode(true));
+  $('#eText').textContent = label(c); $('#eText').dir = c.lang === 'en' ? 'ltr' : 'rtl';
+  $('#eSay').value = c.say || (c.text === '__dedication' ? '' : c.text);
+  DATA.models.forEach(m => $('#eModel').add(new Option(m + (m === DATA.default_model ? ' (الأساسي)' : ''), m)));
+  $('#eModel').value = c.model || DATA.default_model;
+  $('#eCur').disabled = !c.file;
+  $('#eCur').onclick = () => play('/audio/' + encodeURIComponent(c.file));
+  $('#eTry').onclick = tryIt;
+  $('#eSay').onkeydown = e => { if (e.key === 'Enter') tryIt() };
+  $('#eSave').onclick = saveIt;
+  $('#eRec').onclick = recIt;
+  $('#eFile').onchange = e => { const f = e.target.files[0]; if (!f) return; pending = { blob: f, ext: (f.name.match(/\.[a-z0-9]+$/i) || ['.mp3'])[0].toLowerCase(), source: 'file' }; $('#eSave').disabled = false; play(URL.createObjectURL(f)); msg('الملف جاهز. لو تمام دوس احفظ') };
+  if (c.text === '__dedication') { $('#eTry').disabled = true; msg('رسالة الإهداء لازم تكون تسجيل حقيقي ليها: ارفع الملف') }
+  draw();
+}
+async function tryIt() {
+  const say = $('#eSay').value.trim(); if (!say) return msg('اكتب النطق الأول', 'bad');
+  $('#eTry').disabled = true; msg('بيعمل الصوت…');
+  try {
+    const r = await fetch('/api/try', { method: 'POST', body: JSON.stringify({ text: say, model: $('#eModel').value }) });
+    if (!r.ok) throw new Error((await r.json()).error);
+    const blob = await r.blob();
+    pending = { blob, ext: '.mp3', source: 'tts', say, model: $('#eModel').value };
+    play(URL.createObjectURL(blob)); $('#eSave').disabled = false; msg('اسمع. لو تمام دوس «احفظ اللي سمعته»، ولو لأ عدّل وجرّب تاني');
+  } catch (e) { msg(e.message, 'bad') }
+  $('#eTry').disabled = false;
+}
+async function saveIt() {
+  if (!pending) return;
+  $('#eSave').disabled = true; msg('بيحفظ ويحدّث التطبيق…');
+  try {
+    const r = await fetch('/api/save', { method: 'POST', body: JSON.stringify({ key: cur.key, audio: await toB64(pending.blob), ext: pending.ext, source: pending.source, say: pending.say || '', model: pending.model || '' }) });
+    const j = await r.json(); if (!r.ok) throw new Error(j.error);
+    const key = cur.key; await load(); open(DATA.clips.find(c => c.key === key)); msg('اتحفظ ✓ والتطبيق اتحدّث', 'ok');
+  } catch (e) { msg(e.message, 'bad'); $('#eSave').disabled = false }
+}
+async function recIt() {
+  if (rec && rec.state === 'recording') { rec.stop(); return }
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+    const chunks = []; rec = new MediaRecorder(stream);
+    rec.ondataavailable = e => chunks.push(e.data);
+    rec.onstop = () => { stream.getTracks().forEach(t => t.stop()); const blob = new Blob(chunks, { type: rec.mimeType }); pending = { blob, ext: '.webm', source: 'mic' }; $('#eRec').textContent = '🎙 سجّل تاني'; $('#eSave').disabled = false; play(URL.createObjectURL(blob)); msg('اسمع التسجيل، ولو تمام دوس احفظ') };
+    rec.start(); $('#eRec').textContent = '⏹ وقّف التسجيل'; msg('بيسجّل… اتكلم دلوقتي');
+  } catch (e) { msg('المايك مش متاح: ' + e.message, 'bad') }
+}
+$('#q').oninput = draw; $('#grp').onchange = draw;
+load().catch(e => { $('#list').innerHTML = '<p class="empty">المحرر مش شغّال. شغّله من «افتح محرر الأصوات.bat»</p>' });
+</script>
+</body>
+</html>
