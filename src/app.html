@@ -6,7 +6,7 @@
 :root {
   --bg: #fff1e6; --paper: #fffaf6; --ink: #3a2b4a; --muted: #7a6681; --line: #f0d6c4;
   --prev: #e8693a; --next: #2a8fc4; --mid: #2a9d8f; --pink: #7b3fe4; --sun: #f4a300; --bad: #d62839;
-  --ar: #e8693a; --en: #2a8fc4; --math: #7b3fe4; --deen: #1f8a72; --acc: var(--math); --brand: #7b3fe4; --blob: #ffd0b5;
+  --ar: #e8693a; --en: #2a8fc4; --math: #7b3fe4; --deen: #1f8a72; --mental: #0e7490; --hadith: #9a5b2e; --acc: var(--math); --brand: #7b3fe4; --blob: #ffd0b5;
   --shadow: 0 6px 0 rgba(122,72,40,.12);
   --font: "Baloo Bhaijaan 2", "Segoe UI", Tahoma, sans-serif;
   --font-en: "Baloo 2", "Segoe UI", Tahoma, sans-serif;
@@ -14,12 +14,12 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #221a2c; --paper: #2e2340; --ink: #fbefe6; --muted: #c2adc9; --line: #45365a;
   --prev: #ff8a5b; --next: #5cc3ef; --mid: #4cc9b0; --pink: #a77cf2; --sun: #ffc533; --bad: #ff5c6c;
-  --ar: #e8693a; --en: #2a8fc4; --math: #8a55ea; --deen: #1f8a72; --brand: #8a55ea; --blob: #5a3d4a;
+  --ar: #e8693a; --en: #2a8fc4; --math: #8a55ea; --deen: #1f8a72; --mental: #0e7490; --hadith: #9a5b2e; --brand: #8a55ea; --blob: #5a3d4a;
   --shadow: 0 6px 0 rgba(0,0,0,.35); color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #221a2c; --paper: #2e2340; --ink: #fbefe6; --muted: #c2adc9; --line: #45365a;
   --prev: #ff8a5b; --next: #5cc3ef; --mid: #4cc9b0; --pink: #a77cf2; --sun: #ffc533; --bad: #ff5c6c;
-  --ar: #e8693a; --en: #2a8fc4; --math: #8a55ea; --deen: #1f8a72; --brand: #8a55ea; --blob: #5a3d4a;
+  --ar: #e8693a; --en: #2a8fc4; --math: #8a55ea; --deen: #1f8a72; --mental: #0e7490; --hadith: #9a5b2e; --brand: #8a55ea; --blob: #5a3d4a;
   --shadow: 0 6px 0 rgba(0,0,0,.35); color-scheme: dark }
 body { background-image: radial-gradient(circle at 105% -5%, var(--blob) 0 140px, transparent 141px), radial-gradient(circle at -8% 108%, color-mix(in srgb, var(--brand) 18%, transparent) 0 160px, transparent 161px); background-attachment: fixed }
 h1 { color: var(--brand) }
@@ -47,7 +47,7 @@ h1 { margin: 0; font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 800 }
 .subj .stars { font-size: 1rem; font-weight: 800; background: rgba(255,255,255,.22); border-radius: 999px; padding: 0 10px; align-self: flex-start; margin-top: 4px }
 .dedication { background: var(--paper); border-radius: 24px; padding: 18px 20px; box-shadow: var(--shadow); text-align: center; display: flex; flex-direction: column; gap: 2px }
 .dedication .k { color: var(--mid); font-weight: 800; font-size: 1rem; letter-spacing: .02em }
-.dedication .who { font-size: clamp(1.2rem, 5vw, 1.5rem); font-weight: 800 }
+.dedication .who { font-size: clamp(.92rem, 4.1vw, 1.4rem); font-weight: 800; white-space: nowrap }
 .dedication .dua { color: var(--muted); font-size: 1.05rem }
 .about { background: var(--paper); border-radius: 24px; padding: 20px 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 8px; line-height: 1.7; font-size: 1.08rem }
 .about h2 { margin: 0; font-size: 1.4rem }
@@ -163,13 +163,28 @@ h1 { margin: 0; font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 800 }
 .rod b { font-size: .72rem; text-align: center; line-height: 1.2; min-height: 2.4em }
 .soro { height: 1.15em; width: auto; vertical-align: -0.15em }
 
+/* abacus drills: a column of numbers like the trainer's worksheets */
+.drbox { display: flex; flex-direction: column; align-items: center; gap: 8px }
+.drcol { min-width: 150px; background: var(--paper); border-radius: 22px; box-shadow: var(--shadow); padding: 12px 26px; display: flex; flex-direction: column; align-items: flex-end; font-size: clamp(2rem, 9vw, 2.6rem); font-weight: 800; line-height: 1.35; direction: ltr; font-variant-numeric: tabular-nums }
+.drcol .ln { border-top: 4px solid var(--ink); width: 100%; margin-top: 4px }
+.drcol .ans { color: var(--mid) }
+.drcol.flash { min-height: 150px; justify-content: center; align-items: center; font-size: clamp(3.4rem, 16vw, 4.6rem) }
+.drtime { color: var(--muted); font-weight: 700; font-variant-numeric: tabular-nums }
+
+/* ركن المعلّمة: التجويد */
+details.tj { background: var(--paper); border-radius: 18px; box-shadow: var(--shadow); padding: 4px 16px }
+details.tj summary { cursor: pointer; font-weight: 800; font-size: 1.2rem; padding: 10px 0; color: var(--acc) }
+details.tj .ex { font-size: 1.5rem; line-height: 2; font-weight: 700; color: var(--ink) }
+details.tj p { margin: 4px 0 10px }
+
 /* أخلاقي: hadith + manners, parents corner */
 .subjects { grid-template-columns: repeat(2, 1fr) }
 .subjects .subj { flex-direction: column; align-items: flex-start; gap: 4px; padding: 14px }
 .subjects .subj .glyph { font-size: clamp(2rem, 9vw, 3rem) }
 .subjects .subj .name { font-size: 1.4rem }
 .subjects .subj .what { font-size: .9rem }
-.subj.deen { background: var(--deen) }
+.subj.deen { background: var(--deen) } .subj.mentalc { background: var(--mental) } .subj.hadithc { background: var(--hadith) }
+body[data-sub="mental"] { --acc: var(--mental) } body[data-sub="hadith"] { --acc: var(--hadith) }
 body[data-sub="deen"] { --acc: var(--deen) }
 .hds { display: flex; flex-direction: column; gap: 12px }
 .hd { background: var(--paper); border-radius: 22px; box-shadow: var(--shadow); padding: 14px 18px; display: flex; flex-direction: column; gap: 6px }
@@ -292,7 +307,7 @@ button:disabled { cursor: default }
     <h1 class="wtitle">علّمني</h1>
     <p class="wsub">عربي · English · حساب</p>
     <button class="wstart" id="wStart">▶ يلا نبدأ</button>
-    <p class="wded">صدقة جارية عن روح الأستاذة / منى عبد الرحمن الفحار</p>
+    <p class="wded">صدقة جارية على روح الأستاذة / منى عبد الرحمن الفحار</p>
   </div>
 </div>
 
@@ -315,24 +330,26 @@ button:disabled { cursor: default }
     <div class="subjects">
       <a class="subj ar" href="#ar-letters"><span class="glyph">أ ب ت</span><span><span class="name">عربي</span><br><span class="what">الحروف والحركات والقراءة</span><br><span class="stars" id="st-ar">★ ٠</span></span></a>
       <a class="subj en" href="#en-letters" lang="en"><span class="glyph">A B C</span><span><span class="name">English</span><br><span class="what">Letters · Big &amp; small</span><br><span class="stars" id="st-en">★ 0</span></span></a>
-      <a class="subj deen" href="#hadith"><span class="glyph">🌱</span><span><span class="name">أخلاقي</span><br><span class="what">أحاديث نحفظها وآداب</span><br><span class="stars" id="st-deen">★ ٠</span></span></a>
       <a class="subj math" href="#math-lessons"><span class="glyph">١ ٢ ٣</span><span><span class="name">حساب</span><br><span class="what">دروس بالترتيب: العدّ والجمع والطرح</span><br><span class="stars" id="st-math">★ ٠</span></span></a>
+      <a class="subj mentalc" href="#mental"><span class="glyph">⚡</span><span><span class="name">حساب ذهني</span><br><span class="what">حساب سريع والعدّاد</span><br><span class="stars" id="st-mental">★ ٠</span></span></a>
+      <a class="subj hadithc" href="#hadith"><span class="glyph">📖</span><span><span class="name">الحديث</span><br><span class="what">أحاديث قصيرة والأربعون النووية</span><br><span class="stars" id="st-hadith">★ ٠</span></span></a>
+      <a class="subj deen" href="#manners"><span class="glyph">🌱</span><span><span class="name">أخلاقي</span><br><span class="what">آداب وسلوك</span><br><span class="stars" id="st-deen">★ ٠</span></span></a>
     </div>
+    <p class="note">«علّمني» وسيلة مساعدة للتدريب، ولا يغني عن المعلّم ومتابعة الأهل.</p>
+    <div class="tools"><a class="btn" href="#parents" style="text-decoration:none">👨‍👩‍👧 ركن الأهل</a><a class="btn" href="#teacher" style="text-decoration:none">👩‍🏫 ركن المعلّمة</a><a class="btn" href="#about" style="text-decoration:none">عن التطبيق والخصوصية</a></div>
     <div class="dedication">
       <span class="k">صدقة جارية</span>
-      <span class="who">عن روح الأستاذة / منى عبد الرحمن الفحار</span>
+      <span class="who">على روح الأستاذة / منى عبد الرحمن الفحار</span>
       <span class="dua">اللهم اغفر لها وارحمها، واجعل كل حرف يتعلّمه طفل من هنا في ميزان حسناتها</span>
       <button class="btn" id="dedPlay" hidden style="align-self:center;margin-top:6px">▶ اسمع</button>
     </div>
-    <p class="note">«علّمني» وسيلة مساعدة للتدريب، ولا يغني عن المعلّم ومتابعة الأهل.</p>
-    <div class="tools"><a class="btn" href="#parents" style="text-decoration:none">👨‍👩‍👧 ركن الأهل</a><a class="btn" href="#about" style="text-decoration:none">عن التطبيق والخصوصية</a></div>
   </section>
 
   <!-- about / privacy -->
   <section class="panel" id="p-about" hidden>
     <div class="about">
       <h2>عن «علّمني»</h2>
-      <p>«علّمني» تطبيق مجاني للأطفال من ٤ لـ ٧ سنين، بيدرّبهم على الحروف العربي والإنجليزي والحساب بالصور والتمارين، وبيشجّعهم بصوت الأستاذة. التطبيق صدقة جارية عن روح الأستاذة / منى عبد الرحمن الفحار.</p>
+      <p>«علّمني» تطبيق مجاني للأطفال من ٤ لـ ٧ سنين، بيدرّبهم على الحروف العربي والإنجليزي والحساب بالصور والتمارين، وبيشجّعهم بصوت الأستاذة. التطبيق صدقة جارية على روح الأستاذة / منى عبد الرحمن الفحار.</p>
       <p><b>تنبيه:</b> التطبيق وسيلة مساعدة للتدريب والمراجعة، ولا يغني عن المعلّم. نطق الحروف والحركات يتعلّمه الطفل من المعلّم أو من الأهل، والتطبيق بيساعده يتمرّن عليه.</p>
       <h2>الخصوصية</h2>
       <ul>
@@ -498,6 +515,28 @@ button:disabled { cursor: default }
     </div>
   </section>
 
+  <!-- ركن المعلّمة: التجويد -->
+  <section class="panel" id="p-teacher" hidden>
+    <div class="about">
+      <h2>ركن المعلّمة: التجويد</h2>
+      <p>لمعلّمات رياض الأطفال ودور التحفيظ: ملخّص أحكام التجويد بالترتيب، وكل حكم معاه أمثلة من القرآن الكريم، ونصيحة إزاي توصّليه للطفل الصغير. الأمثلة برواية حفص عن عاصم، والأفضل دايمًا التلقّي من شيخة متقنة.</p>
+    </div>
+    <div class="settings">
+      <div class="seg" role="group" aria-label="القسم">
+        <button data-tjm="learn" aria-pressed="true">الأحكام</button>
+        <button data-tjm="quiz" aria-pressed="false">إيه الحكم؟</button>
+      </div>
+    </div>
+    <div id="tjList" class="hds"></div>
+    <div id="tjQuiz" class="panel" hidden>
+      <div class="mlq hdq" id="tjQ"></div>
+      <div class="choices words" id="tjChoices"></div>
+      <div class="msg" id="tjMsg"></div>
+      <div class="tools"><button class="btn go" id="tjNext">مثال تاني</button></div>
+    </div>
+    <div class="tools"><a class="btn" href="#home" style="text-decoration:none">رجوع للرئيسية</a></div>
+  </section>
+
   <!-- ركن الأهل -->
   <section class="panel" id="p-parents" hidden>
     <div class="about" id="ptList"></div>
@@ -545,8 +584,30 @@ button:disabled { cursor: default }
     <div class="tools"><button class="btn go" id="mmNext">سؤال جديد</button></div>
   </section>
 
+  <section class="panel" id="p-drills" hidden>
+    <div class="tag">تمارين العدّاد</div>
+    <div class="settings">
+      <div class="seg" role="group" aria-label="المستوى">
+        <button data-drl="simple" aria-pressed="true">بسيط</button>
+        <button data-drl="f5" aria-pressed="false">مكملات ٥</button>
+        <button data-drl="f10" aria-pressed="false">مكملات ١٠</button>
+        <button data-drl="tens" aria-pressed="false">عشرات</button>
+        <button data-drl="exam" aria-pressed="false">امتحان</button>
+      </div>
+      <div class="seg" role="group" aria-label="طريقة الحل">
+        <button data-drm="see" aria-pressed="true">بالعدّاد</button>
+        <button data-drm="flash" aria-pressed="false">بالتخيل</button>
+      </div>
+    </div>
+    <p class="rule" id="drRule"></p>
+    <div class="drbox"><div class="drcol" id="drCol"></div><div class="drtime" id="drTime"></div></div>
+    <div class="choices" id="drChoices"></div>
+    <div class="msg" id="drMsg"></div>
+    <div class="tools"><a class="btn" href="#abacus" style="text-decoration:none">افتح العدّاد</a><button class="btn go" id="drNext">مسألة جديدة</button></div>
+  </section>
+
   <section class="panel" id="p-abacus" hidden>
-    <div class="tag">العدّاد الصيني (السوروبان)</div>
+    <div class="tag">العدّاد</div>
     <div class="settings">
       <div class="seg" role="group" aria-label="التمرين">
         <button data-abm="free" aria-pressed="true">العب</button>
@@ -723,6 +784,8 @@ function showStars() {
   $('st-en').textContent = '★ ' + (S.sub.en || 0);
   $('st-math').textContent = '★ ' + fmt(S.sub.math || 0);
   $('st-deen').textContent = '★ ' + fmt(S.sub.deen || 0);
+  $('st-mental').textContent = '★ ' + fmt(S.sub.mental || 0);
+  $('st-hadith').textContent = '★ ' + fmt(S.sub.hadith || 0);
 }
 function addStar() {
   S.stars++; store.set('stars', S.stars);
@@ -1319,7 +1382,7 @@ bindSeg('mm', v => { MM.max = /^f/.test(v) ? v : +v; MM.streak = 0; mmStreak(); 
 $('mmNext').onclick = mmRound;
 mmRound();
 
-// ===================== العدّاد الصيني (soroban) =====================
+// ===================== العدّاد (soroban) =====================
 const AB = { mode: 'free', lv: 1, rods: [], target: 0 };
 const PLACE = ['آحاد', 'عشرات', 'مئات', 'آلاف', 'عشرات الآلاف'];
 const AB_RODS = 5;   // a real soroban shows all its rods; the level only sets how big the numbers get
@@ -1405,6 +1468,88 @@ $('abNext').onclick = abRound;
 bindSeg('abm', v => { AB.mode = v; abRound() });
 bindSeg('abl', v => { AB.lv = +v; abRound() });
 abRound();
+
+// ===================== تمارين العدّاد (chains like the trainer's worksheets) =====================
+// One soroban rod holds 0..9: a 5-bead and four 1-beads. Each step is chosen so it needs the method of the level:
+//  simple = beads can be moved directly, f5 = needs a friend of 5, f10 = needs a friend of 10 (carry / borrow).
+function rodStep(d, kind) {
+  const ok = [];
+  for (let n = 1; n <= 9; n++) for (const s of [1, -1]) {
+    const v = d + s * n, low = d % 5, up = d >= 5, nl = n % 5, nu = n >= 5;
+    let k;
+    if (v < 0 || v > 9) k = (v > 9 && s > 0 && v <= 18) || (v < 0 && s < 0 && v >= -9) ? 'f10' : null;
+    else if (s > 0) k = (!nu || !up) && low + nl <= 4 ? 'simple' : (nl && !nu && !up && low + nl > 4) ? 'f5' : null;
+    else k = (!nu || up) && low >= nl ? 'simple' : (nl && !nu && up && low < nl) ? 'f5' : null;
+    if (k === kind) ok.push(s * n);
+  }
+  return ok;
+}
+const DR = { lv: 'simple', mode: 'see', t0: 0, timer: null, flash: null };
+function drChain(lv) {
+  const len = lv === 'exam' ? 6 : 5;
+  if (lv === 'tens') {   // two digits, each column moved directly
+    let v = rand(11, 44); const out = [v];
+    let guard = 0;
+    while (out.length < len && guard++ < 300) {
+      const s = Math.random() < .5 ? 1 : -1, t = Math.floor(v / 10), o = v % 10;
+      const st = rodStep(t, 'simple').filter(x => Math.sign(x) === s), so = [0, ...rodStep(o, 'simple').filter(x => Math.sign(x) === s)];
+      if (!st.length) continue;
+      const step = st[rand(0, st.length - 1)] * 10 + so[rand(0, so.length - 1)];
+      if (v + step < 0 || v + step > 99) continue;
+      out.push(step); v += step;
+    }
+    return out;
+  }
+  const kinds = lv === 'exam' ? ['simple', 'f5', 'simple', 'f5', 'f10'] : [lv];
+  let v = rand(1, 4), out = [v], guard = 0;
+  while (out.length < len && guard++ < 200) {
+    const want = lv === 'simple' ? 'simple' : (out.length % 2 ? kinds[rand(0, kinds.length - 1)] : 'simple');
+    const d = lv === 'f10' || lv === 'exam' ? v % 10 : v;
+    let opts = rodStep(d, want === 'f10' && lv === 'simple' ? 'simple' : want);
+    if (lv !== 'f10' && lv !== 'exam') opts = opts.filter(x => v + x >= 0 && v + x <= 9);
+    else opts = opts.filter(x => v + x >= 0 && v + x <= 99);
+    if (!opts.length) { opts = rodStep(d, 'simple').filter(x => v + x >= 0 && v + x <= (lv === 'f10' || lv === 'exam' ? 99 : 9)) }
+    if (!opts.length) continue;
+    const x = opts[rand(0, opts.length - 1)]; out.push(x); v += x;
+  }
+  return out;
+}
+const DR_RULES = {
+  simple: 'جمع وطرح بسيط: كل رقم بيتحرّك على العدّاد على طول من غير أصدقاء.',
+  f5: 'مكملات ٥: لما الخرز اللي تحت ميكفيش، نستعين بالخمسة وصاحب الرقم. في الزائد الخمسة معانا، وفي الناقص مش معانا.',
+  f10: 'مكملات ١٠: لما العمود يتملي أو يفضى، نستعين بالعمود اللي بعده (العشرات) وصاحب الرقم في العشرة.',
+  tens: 'جمع عشرات بسيط: أرقام من خانتين. نبدأ بالعشرات وبعدين الآحاد.',
+  exam: 'امتحان: مسائل من كل المستويات. حاول تحل بسرعة ومن غير غلط.'
+};
+function drStop() { clearInterval(DR.timer); clearTimeout(DR.flash) }
+function drRound() {
+  drStop();
+  const nums = drChain(DR.lv), ans = nums.reduce((a, b) => a + b, 0), col = $('drCol');
+  const row = (x, i) => `<span>${i && x > 0 ? '+' : ''}${fmt(x)}</span>`;
+  $('drRule').textContent = DR_RULES[DR.lv]; say($('drMsg'), ''); $('drChoices').innerHTML = '';
+  const ask = () => {
+    renderChoices($('drChoices'), numberOptions(ans, 0, Math.max(...nums.map(Math.abs)) * nums.length), v => {
+      if (v === ans) { drStop(); col.className = 'drcol'; col.innerHTML = nums.map(row).join('') + `<span class="ln"></span><span class="ans">${fmt(ans)}</span>`; say($('drMsg'), 'برافو! ★'); addStar(); setTimeout(drRound, 2200); return true }
+      say($('drMsg'), 'راجع على العدّاد خطوة خطوة', true); return false;
+    });
+  };
+  DR.t0 = Date.now();
+  DR.timer = setInterval(() => { $('drTime').textContent = 'الوقت: ' + fmt(Math.floor((Date.now() - DR.t0) / 1000)) + ' ث' }, 500);
+  $('drTime').textContent = 'الوقت: ٠ ث';
+  if (DR.mode === 'see') { col.className = 'drcol'; col.innerHTML = nums.map(row).join('') + '<span class="ln"></span><span class="ans">؟</span>'; ask() }
+  else {   // بالتخيل: one number at a time, then it disappears
+    col.className = 'drcol flash'; let i = 0;
+    const next = () => {
+      if (i < nums.length) { col.innerHTML = `<span>${row(nums[i], i)}</span>`; i++; DR.flash = setTimeout(() => { col.innerHTML = ''; DR.flash = setTimeout(next, 250) }, 1100) }
+      else { col.innerHTML = '<span>؟</span>'; ask() }
+    };
+    next();
+  }
+}
+bindSeg('drl', v => { DR.lv = v; drRound() });
+bindSeg('drm', v => { DR.mode = v; drRound() });
+$('drNext').onclick = drRound;
+drRound();
 
 // ===================== English Math: numbers 0–20 =====================
 const EN_NUM = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty'];
@@ -1546,6 +1691,55 @@ document.querySelectorAll('[data-mnm]').forEach(b => b.addEventListener('click',
 $('mnNext').onclick = mnRound;
 mnDraw();
 
+// ===================== ركن المعلّمة: التجويد (رواية حفص عن عاصم) =====================
+const TAJ = [
+  { g: 'البداية', n: 'الاستعاذة والبسملة', d: 'نبدأ القراءة بالاستعاذة: «أعوذ بالله من الشيطان الرجيم»، ونقرأ البسملة في أول كل سورة ما عدا سورة التوبة.', ex: [], tip: 'خلّي الأطفال يقولوها مع بعض بصوت هادي قبل كل حصة، لحد ما تبقى عادة.' },
+  { g: 'النون الساكنة والتنوين', n: 'الإظهار الحلقي', d: 'نطق النون الساكنة أو التنوين واضحة من غير غنة زيادة، لما ييجي بعدها حرف من حروف الحلق: ء هـ ع ح غ خ (أول كلمات: «أخي هاك علمًا حازه غير خاسر»).', ex: ['مَنْ آمَنَ', 'مِنْهُمْ', 'مِنْ عِلْمٍ', 'عَلِيمٌ حَكِيمٌ', 'مِنْ خَوْفٍ'], tip: 'حروف الحلق مكانها في الزور: خلّي الطفل يحط إيده على رقبته وهو بيقولها.' },
+  { g: 'النون الساكنة والتنوين', n: 'الإدغام بغنة', d: 'إدخال النون الساكنة أو التنوين في الحرف اللي بعدها مع غنة، وحروفه أربعة: ي ن م و (يجمعها «يَنْمُو»)، بشرط تكون في كلمتين.', ex: ['مَنْ يَقُولُ', 'مِنْ نِعْمَةٍ', 'مِنْ مَالٍ', 'مِنْ وَالٍ'], tip: 'لو اتجمعوا في كلمة واحدة يبقى إظهار مطلق: الدُّنْيَا، بُنْيَانٌ، قِنْوَانٌ، صِنْوَانٌ.' },
+  { g: 'النون الساكنة والتنوين', n: 'الإدغام بغير غنة', d: 'إدخال النون الساكنة أو التنوين في اللام أو الراء إدغامًا كاملًا من غير غنة.', ex: ['مِنْ رَبِّهِمْ', 'هُدًى لِلْمُتَّقِينَ'], tip: 'قولي للطفل: النون اختفت خالص ودخلت في اللام أو الراء.' },
+  { g: 'النون الساكنة والتنوين', n: 'الإقلاب', d: 'لما ييجي بعد النون الساكنة أو التنوين حرف الباء، تتقلب ميم مخفاة مع الغنة. علامته في المصحف ميم صغيرة.', ex: ['مِنْ بَعْدِ', 'أَنْبِئْهُمْ', 'سَمِيعٌ بَصِيرٌ'], tip: 'شاوري على الميم الصغيرة في المصحف، وخلّي الطفل يقفل شفايفه بخفة مع الغنة.' },
+  { g: 'النون الساكنة والتنوين', n: 'الإخفاء الحقيقي', d: 'نطق النون الساكنة أو التنوين بين الإظهار والإدغام مع الغنة، عند باقي الحروف الخمسة عشر: ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ.', ex: ['مِنْ قَبْلِ', 'أَنْتُمْ', 'يُنْفِقُونَ', 'مَنْ كَانَ', 'رِيحًا صَرْصَرًا'], tip: 'اللسان ميلمسش مكان النون، والصوت يطلع من الأنف شوية.' },
+  { g: 'الغنة', n: 'الميم والنون المشددتان', d: 'كل ميم أو نون مشددة فيها غنة لازمة بمقدار حركتين.', ex: ['إِنَّ', 'ثُمَّ', 'مِنَ الْجِنَّةِ وَالنَّاسِ'], tip: 'عدّوا الحركتين بقبض الصباع وفتحه مرتين.' },
+  { g: 'الميم الساكنة', n: 'الإخفاء الشفوي', d: 'لما ييجي بعد الميم الساكنة حرف الباء، نخفي الميم مع الغنة.', ex: ['تَرْمِيهِمْ بِحِجَارَةٍ', 'وَهُمْ بِالْآخِرَةِ'], tip: 'الشفايف تتقفل بخفة من غير ضغط.' },
+  { g: 'الميم الساكنة', n: 'الإدغام الشفوي', d: 'لما ييجي بعد الميم الساكنة ميم تانية، ندخلهم في بعض ونطلّعهم ميم واحدة مشددة مع الغنة (إدغام مثلين صغير).', ex: ['لَهُمْ مَا', 'كَمْ مِنْ فِئَةٍ'], tip: 'ميمين بقوا ميم واحدة.' },
+  { g: 'الميم الساكنة', n: 'الإظهار الشفوي', d: 'نطق الميم الساكنة واضحة عند باقي الحروف، وأشد ما يكون عند الواو والفاء.', ex: ['لَكُمْ دِينُكُمْ', 'هُمْ فِيهَا', 'عَلَيْهِمْ وَلَا'], tip: 'نبّهي الطفل ميسيبش الميم تتخفى عند الواو والفاء.' },
+  { g: 'أحكام متفرقة', n: 'القلقلة', d: 'اضطراب الحرف الساكن لحد ما يسمع له نبرة قوية، وحروفها خمسة: ق ط ب ج د (قطب جد). صغرى في وسط الكلمة، وكبرى عند الوقف.', ex: ['يَدْخُلُونَ', 'الْفَلَقِ', 'أَحَدٌ'], tip: 'شبّهيها بالكورة اللي بتنط: الحرف بيرتد.' },
+  { g: 'أحكام متفرقة', n: 'اللام القمرية', d: 'لام «ال» بتتنطق واضحة قبل حروف «ابغ حجك وخف عقيمه».', ex: ['الْقَمَرُ', 'الْحَمْدُ', 'الْكِتَابُ'], tip: 'القمر بيبان في السما، واللام بتبان في الكلمة.' },
+  { g: 'أحكام متفرقة', n: 'اللام الشمسية', d: 'لام «ال» بتتكتب ومبتتنطقش، والحرف اللي بعدها بيتشدد.', ex: ['الشَّمْسُ', 'النَّاسُ', 'الرَّحْمَنُ'], tip: 'الشمس نورها قوي فبيخفي النجوم، واللام بتختفي كده.' },
+  { g: 'المدود', n: 'المد الطبيعي', d: 'حرف مد (ا و ي) من غير همز ولا سكون بعده، ويتمد حركتين.', ex: ['قَالَ', 'قِيلَ', 'يَقُولُ'], tip: 'الأطفال يمدّوا إيديهم قدّ حركتين بس.' },
+  { g: 'المدود', n: 'المد المتصل', d: 'حرف مد بعده همزة في نفس الكلمة، ويتمد ٤ أو ٥ حركات.', ex: ['جَاءَ', 'السَّمَاءِ', 'سُوءَ'], tip: 'المد والهمزة متصلين في كلمة واحدة، زي إيدين ماسكين في بعض.' },
+  { g: 'المدود', n: 'المد المنفصل', d: 'حرف مد في آخر كلمة والهمزة في أول الكلمة اللي بعدها، ويتمد ٤ أو ٥ حركات.', ex: ['بِمَا أُنْزِلَ', 'يَا أَيُّهَا', 'إِنَّا أَعْطَيْنَاكَ'], tip: 'المد في كلمة والهمزة في كلمة: منفصلين.' },
+  { g: 'المدود', n: 'المد اللازم', d: 'حرف مد بعده سكون أصلي أو حرف مشدد، ويتمد ٦ حركات.', ex: ['الضَّالِّينَ', 'الْحَاقَّةُ', 'دَابَّةٍ'], tip: 'أطول مد: الأطفال يعدّوا لـ ٦ بصوابعهم.' },
+  { g: 'المدود', n: 'المد العارض للسكون', d: 'حرف مد بعده حرف بيسكن عشان الوقف، ويجوز فيه ٢ أو ٤ أو ٦ حركات.', ex: ['الْعَالَمِينَ', 'نَسْتَعِينُ', 'الرَّحِيمِ'], tip: 'ده بيحصل في آخر الآية لما نقف.' },
+  { g: 'أحكام متفرقة', n: 'التفخيم والترقيق', d: 'حروف الاستعلاء «خص ضغط قظ» مفخمة دايمًا، وباقي الحروف مرققة. ولفظ الجلالة يتفخم بعد فتح أو ضم ويترقق بعد كسر.', ex: ['الصِّرَاطَ', 'قَالَ اللَّهُ', 'بِسْمِ اللَّهِ'], tip: 'الحروف المفخمة «تخينة» والفم مليان، والمرققة «رفيعة».' }
+];
+const TJ = { mode: 'learn' };
+function tjDraw() {
+  let last = '';
+  $('tjList').innerHTML = TAJ.map(r => {
+    const head = r.g !== last ? `<h3 style="margin:8px 4px 0;color:var(--muted)">${(last = r.g)}</h3>` : '';
+    return head + `<details class="tj"><summary>${r.n}</summary><p>${r.d}</p>${r.ex.length ? `<div class="ex">${r.ex.map(e => '﴿' + e + '﴾').join(' · ')}</div>` : ''}<p class="teacher"><b>للطفل:</b> ${r.tip}</p></details>`;
+  }).join('');
+  $('tjList').hidden = TJ.mode !== 'learn'; $('tjQuiz').hidden = TJ.mode !== 'quiz';
+  if (TJ.mode === 'quiz') tjRound();
+}
+function tjRound() {
+  const pool = TAJ.filter(r => r.ex.length), r = pool[rand(0, pool.length - 1)], ex = r.ex[rand(0, r.ex.length - 1)];
+  const same = pool.filter(x => x !== r && x.g === r.g), other = pool.filter(x => x !== r && x.g !== r.g);
+  const opts = shuffle([r.n, ...shuffle(same).slice(0, 2).map(x => x.n), ...shuffle(other).slice(0, 3).map(x => x.n)].filter((x, i, a) => a.indexOf(x) === i).slice(0, 4));
+  if (!opts.includes(r.n)) opts[0] = r.n;
+  $('tjQ').innerHTML = `﴿${ex}﴾<small>إيه حكم التجويد في المثال ده؟</small>`; say($('tjMsg'), '');
+  renderChoices($('tjChoices'), shuffle(opts), v => {
+    if (v === r.n) { say($('tjMsg'), 'إجابة صحيحة ✓'); setTimeout(tjRound, 1800); return true }
+    say($('tjMsg'), 'راجعي الحكم تاني', true); return false;
+  }, x => x);
+}
+document.querySelectorAll('[data-tjm]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-tjm]').forEach(x => x.setAttribute('aria-pressed', x === b)); TJ.mode = b.dataset.tjm; tjDraw();
+}));
+$('tjNext').onclick = tjRound;
+tjDraw();
+
 // ===================== ركن الأهل =====================
 const TIPS = [
   ['وقت قصير كل يوم', 'من ١٠ لـ ١٥ دقيقة كل يوم أحسن من ساعة مرة في الأسبوع. الطفل الصغير تركيزه قصير.'],
@@ -1585,6 +1779,15 @@ $('ptList').innerHTML = '<h2>ركن الأهل</h2>' +
   '<h2 style="margin-top:6px">🧮 الحساب الذهني بالعدّاد: خطوة بخطوة</h2><p>مع فيديوهات المدرب مصطفى عبده. شوف الفيديو الأول، وبعدين اتمرّن مع ابنك في التطبيق.</p>' +
   SORO.map((s, i) => `<div class="tip"><h3>${s.h}</h3><p>${s.p}</p><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"><button class="btn" data-vid="${i}">▶ الفيديو: ${s.v} (${s.d})</button>${s.go ? `<a class="btn go" href="#${s.go}" style="text-decoration:none">اتمرّن في التطبيق</a>` : ''}</div></div>`).join('') +
   '<div id="pgBox" class="teacher" hidden></div>' +
+  // the trainer's own way of explaining the friends of 5 and 10 (from his book «كتاب الحساب الذهني»)
+  `<div class="tip"><h3>احكيها لابنك كده: «الحاجة ٥» و«الحاجة ١٠»</h3>
+   <p><b>الحاجة ٥</b> معاها ٤ أطفال توائم: (٤ و١) و(٣ و٢). التوأم عكس بعض: لو واحد جه معاه <b>زائد</b>، أخوه ييجي معاه <b>ناقص</b>. والحاجة ٥ قالت لهم: «أنا في الزائد معاكم، وفي الناقص مش معاكم».</p>
+   <p class="ex" style="font-size:1.3rem;font-weight:800;direction:ltr;text-align:center">+4 = +5 −1 · +3 = +5 −2 · −4 = −5 +1 · −3 = −5 +2</p>
+   <p><b>الحاجة ١٠</b> معاها ٥ عيال توائم: (١ و٩) (٢ و٨) (٣ و٧) (٤ و٦) (٥ و٥). نستعين بيها لما العمود يتملي أو يفضى.</p>
+   <p class="ex" style="font-size:1.3rem;font-weight:800;direction:ltr;text-align:center">+9 = +10 −1 · +8 = +10 −2 · −9 = −10 +1</p>
+   <p><b>قواعد سهلة:</b> مكملات الخمسة بتكمّل نفسها من عمود الآحاد نفسه، ومكملات العشرة بتكمّل من العمود اللي بعدها (العشرات أو المئات). لو المسألة جمع نزوّد المكمّل، ولو طرح ننقّصه.</p>
+   <p><b>مسكة العدّاد:</b> العدّاد على الترابيزة أو في الإيد الشمال، والإيد اليمين بتشتغل بصباعين: <b>الإبهام</b> يرفع الخرز، و<b>السبابة</b> تنزّله، والقلم مقبوض في الإيد عشان الوقت.</p>
+   <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn go" href="#drills" style="text-decoration:none">تمارين العدّاد</a></div></div>` +
   '<h2 style="margin-top:14px">نصايح عامة</h2><p>نصايح بسيطة تساعدكم مع أولادكم وهما بيتعلّموا.</p>' +
   TIPS.map(([h, p]) => `<div class="tip"><h3>${h}</h3><p>${p}</p></div>`).join('') +
   '<p class="ver">الأحاديث في التطبيق من صحيح البخاري ومسلم، ويُستحسن تعليمها للطفل مع شرح بسيط من المعلّم أو الشيخ.</p>';
@@ -1595,21 +1798,24 @@ const SORO_ICON = '<svg class="soro" viewBox="0 0 40 28" aria-hidden="true"><rec
 const SUBJECTS = {
   ar: { title: 'عربي', tabs: [['ar-letters', 'أ', 'الحروف'], ['ar-harakat', 'بَ', 'الحركات'], ['ar-forms', 'ـبـ', 'مواضع الحرف'], ['ar-read', 'كَتَبَ', 'اقرأ'], ['ar-first', '🐰', 'أول حرف']] },
   en: { title: 'English', tabs: [['en-letters', 'A', 'Letters'], ['en-first', 'B', 'First letter'], ['en-case', 'Aa', 'Big & small'], ['en-math', '123', 'Math']] },
-  deen: { title: 'أخلاقي', tabs: [['hadith', '📖', 'أحاديث'], ['manners', '🌱', 'آداب']] },
-  math: { title: 'حساب', tabs: [['math-lessons', '📘', 'الدروس'], ['mental', '⚡', 'حساب ذهني'], ['abacus', SORO_ICON, 'العدّاد'], ['count', '١', 'عُدّ'], ['complete', '٢', 'أكمل'], ['neighbors', '٣', 'السابق واللاحق'], ['compare', '٤', 'أكبر وأصغر'], ['line', '٥', 'خط الأعداد']] }
+  mental: { title: 'حساب ذهني', tabs: [['mental', '⚡', 'حساب سريع'], ['abacus', SORO_ICON, 'العدّاد'], ['drills', '📝', 'تمارين العدّاد']] },
+  hadith: { title: 'الحديث', tabs: [['hadith', '📖', 'الأحاديث']] },
+  deen: { title: 'أخلاقي', tabs: [['manners', '🌱', 'آداب وسلوك']] },
+  math: { title: 'حساب', tabs: [['math-lessons', '📘', 'الدروس'], ['count', '١', 'عُدّ'], ['complete', '٢', 'أكمل'], ['neighbors', '٣', 'السابق واللاحق'], ['compare', '٤', 'أكبر وأصغر'], ['line', '٥', 'خط الأعداد']] }
 };
 const ROUTES = {}; for (const [s, d] of Object.entries(SUBJECTS)) d.tabs.forEach(t => ROUTES[t[0]] = s);
 let curSub = null;
 function route() {
   const h = location.hash.slice(1);
-  const cur = ROUTES[h] ? h : (h === 'about' || h === 'studio' || h === 'parents') ? h : 'home', sub = ROUTES[h] || null;
+  const cur = ROUTES[h] ? h : (h === 'about' || h === 'studio' || h === 'parents' || h === 'teacher') ? h : 'home', sub = ROUTES[h] || null;
   if (cur === 'studio') stOpen();
+  if (cur !== 'drills') drStop();
   document.querySelectorAll('section.panel').forEach(p => p.hidden = p.id !== 'p-' + cur);
   document.body.dataset.sub = sub || '';
   $('homeBtn').hidden = cur === 'home';
   $('logo').hidden = !$('homeBtn').hidden;
   $('mathSettings').hidden = sub !== 'math' || ['line', 'math-lessons', 'abacus', 'mental'].includes(cur);
-  $('appTitle').textContent = sub ? SUBJECTS[sub].title : cur === 'about' ? 'عن التطبيق' : cur === 'studio' ? 'استوديو الأصوات' : cur === 'parents' ? 'ركن الأهل' : 'علّمني';
+  $('appTitle').textContent = sub ? SUBJECTS[sub].title : cur === 'about' ? 'عن التطبيق' : cur === 'studio' ? 'استوديو الأصوات' : cur === 'parents' ? 'ركن الأهل' : cur === 'teacher' ? 'ركن المعلّمة' : 'علّمني';
   $('appTitle').lang = sub === 'en' ? 'en' : 'ar';
   const tabs = $('tabs'); tabs.hidden = !sub;
   if (sub && sub !== curSub) {
@@ -1639,7 +1845,7 @@ drawSound();
 let resetArmed = false;
 $('resetStars').onclick = () => {
   if (!resetArmed) { resetArmed = true; $('resetStars').textContent = 'متأكد؟ دوس تاني'; setTimeout(() => { resetArmed = false; $('resetStars').textContent = 'صفّر النجوم' }, 3000); return }
-  S.stars = 0; S.sub = { ar: 0, en: 0, math: 0, deen: 0 }; store.set('stars', 0); store.set('subStars', S.sub); showStars();
+  S.stars = 0; S.sub = { ar: 0, en: 0, math: 0, mental: 0, hadith: 0, deen: 0 }; store.set('stars', 0); store.set('subStars', S.sub); showStars();
   resetArmed = false; $('resetStars').textContent = 'صفّر النجوم'; say($('aboutMsg'), 'النجوم اتصفّرت');
 };
 document.querySelectorAll('[data-digits]').forEach(b => b.setAttribute('aria-pressed', b.dataset.digits === S.digits));
