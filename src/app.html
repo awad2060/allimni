@@ -147,11 +147,10 @@ h1 { margin: 0; font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 800 }
 .abacus { align-self: center; display: flex; gap: 6px; background: #8a5a35; padding: 14px 16px; border-radius: 22px; box-shadow: var(--shadow); max-width: 100% }
 .rod { position: relative; width: 64px; display: flex; flex-direction: column; align-items: center }
 .rod::before { content: ""; position: absolute; top: 0; bottom: 26px; width: 6px; background: #d9c3a5; border-radius: 3px; left: calc(50% - 3px) }
-.heaven, .earth { position: relative; display: flex; flex-direction: column; align-items: center; width: 100% }
-.heaven { height: 74px } .earth { height: 186px }
-.sp { flex: 1 }
-.bead { position: relative; z-index: 1; width: 58px; height: 32px; border: 0; border-radius: 50%; cursor: pointer; margin: 2px 0;
-  background: radial-gradient(circle at 35% 30%, #ffffffaa 0 12%, transparent 13%), var(--bead, #e8693a); box-shadow: inset 0 -5px 0 rgba(0,0,0,.2); transition: transform .12s }
+.heaven, .earth { position: relative; width: 100% }
+.heaven { height: 76px } .earth { height: 182px }
+.bead { position: absolute; left: calc(50% - 29px); z-index: 1; width: 58px; height: 32px; border: 0; border-radius: 50%; cursor: grab; touch-action: none;
+  background: radial-gradient(circle at 35% 30%, #ffffffaa 0 12%, transparent 13%), var(--bead, #e8693a); box-shadow: inset 0 -5px 0 rgba(0,0,0,.2); transition: top .18s ease-out, transform .12s }
 .bead.five { --bead: #7b3fe4 }
 .bead:active { transform: scale(.94) }
 .beam { position: relative; z-index: 2; width: 100%; height: 10px; background: #3a2b4a; border-radius: 4px; margin: 2px 0 }
@@ -159,7 +158,10 @@ h1 { margin: 0; font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 800 }
 .rod b { margin-top: 6px; color: #fff1e6; font-size: .9rem; font-weight: 700 }
 .abacus.lock .bead { cursor: default; pointer-events: none }
 .abval { text-align: center; font-size: clamp(2.6rem, 12vw, 3.6rem); font-weight: 800; color: var(--acc); min-height: 1.2em; line-height: 1.2 }
-@media (max-width: 380px) { .rod { width: 52px } .bead { width: 48px } }
+@media (max-width: 380px) { .rod { width: 52px } .bead { width: 48px; left: calc(50% - 24px) } }
+@media (max-width: 420px) { .abacus { gap: 2px; padding: 12px 8px } .rod { width: 58px } .bead { width: 52px; left: calc(50% - 26px) } }
+.rod b { font-size: .72rem; text-align: center; line-height: 1.2; min-height: 2.4em }
+.soro { height: 1.15em; width: auto; vertical-align: -0.15em }
 
 /* أخلاقي: hadith + manners, parents corner */
 .subjects { grid-template-columns: repeat(2, 1fr) }
@@ -178,6 +180,7 @@ body[data-sub="deen"] { --acc: var(--deen) }
 .hd .ic { font-size: 2.2rem; line-height: 1 }
 .hd.done { outline: 3px solid color-mix(in srgb, var(--acc) 50%, transparent) }
 .hdq { font-size: clamp(1.5rem, 6.5vw, 2.1rem) }
+.arbtxt { font-size: 1.2rem; line-height: 1.9; color: var(--ink) }
 .tip { border-top: 1px solid var(--line); padding-top: 10px }
 .tip:first-of-type { border-top: 0 }
 .tip h3 { margin: 0 0 2px; font-size: 1.2rem }
@@ -460,13 +463,15 @@ button:disabled { cursor: default }
   <!-- ===== أخلاقي: أحاديث وآداب ===== -->
   <section class="panel" id="p-hadith" hidden>
     <div class="tag">أحاديث نحفظها</div>
-    <p class="rule">أحاديث قصيرة من صحيح البخاري ومسلم. اقرأ الحديث مع بابا أو ماما أو المعلّم، وكرّره لحد ما تحفظه.</p>
+    <p class="rule" id="hdRule">أحاديث قصيرة من صحيح البخاري ومسلم. اقرأ الحديث مع بابا أو ماما أو المعلّم، وكرّره لحد ما تحفظه.</p>
     <div class="settings">
       <div class="seg" role="group" aria-label="طريقة التمرين">
-        <button data-hdm="learn" aria-pressed="true">أحفظ</button>
+        <button data-hdm="learn" aria-pressed="true">أحاديث قصيرة</button>
+        <button data-hdm="arb" aria-pressed="false">الأربعون النووية</button>
         <button data-hdm="quiz" aria-pressed="false">كمّل الحديث</button>
       </div>
     </div>
+    <div id="arbList" class="hds" hidden></div>
     <div id="hdLearn" class="hds"></div>
     <div id="hdQuiz" class="panel" hidden>
       <div class="mlq hdq" id="hdQ"></div>
@@ -541,7 +546,7 @@ button:disabled { cursor: default }
   </section>
 
   <section class="panel" id="p-abacus" hidden>
-    <div class="tag">العدّاد الصيني</div>
+    <div class="tag">العدّاد الصيني (السوروبان)</div>
     <div class="settings">
       <div class="seg" role="group" aria-label="التمرين">
         <button data-abm="free" aria-pressed="true">العب</button>
@@ -552,6 +557,7 @@ button:disabled { cursor: default }
         <button data-abl="1" aria-pressed="true">آحاد</button>
         <button data-abl="2" aria-pressed="false">عشرات</button>
         <button data-abl="3" aria-pressed="false">مئات</button>
+        <button data-abl="4" aria-pressed="false">آلاف</button>
       </div>
     </div>
     <p class="rule" id="abRule"></p>
@@ -1315,34 +1321,60 @@ mmRound();
 
 // ===================== العدّاد الصيني (soroban) =====================
 const AB = { mode: 'free', lv: 1, rods: [], target: 0 };
-const PLACE = ['آحاد', 'عشرات', 'مئات'];
+const PLACE = ['آحاد', 'عشرات', 'مئات', 'آلاف', 'عشرات الآلاف'];
+const AB_RODS = 5;   // a real soroban shows all its rods; the level only sets how big the numbers get
 const abValue = () => AB.rods.reduce((s, r, i) => s + (r.h * 5 + r.e) * 10 ** i, 0);
-function abSet(n) { AB.rods = Array.from({ length: AB.lv }, (_, i) => { const d = Math.floor(n / 10 ** i) % 10; return { h: d >= 5 ? 1 : 0, e: d % 5 } }) }
-function abRender() {
-  const box = $('abacus'); box.innerHTML = '';
+function abSet(n) { AB.rods = Array.from({ length: AB_RODS }, (_, i) => { const d = Math.floor(n / 10 ** i) % 10; return { h: d >= 5 ? 1 : 0, e: d % 5 } }) }
+// Every bead is its own element and slides (CSS transition on `top`). Tap a bead, or drag it toward / away from the beam.
+// Like a real soroban, moving a lower bead up also pushes the beads above it; moving it down drops the ones below.
+const BH = 34, HV_H = 76, EA_H = 4 * BH + 46;   // bead height, heaven height, earth height
+function abBuild() {
+  const box = $('abacus'); box.innerHTML = ''; AB.el = [];
   box.classList.toggle('lock', AB.mode === 'read');
-  for (let i = AB.lv - 1; i >= 0; i--) {
+  for (let i = AB_RODS - 1; i >= 0; i--) {
     const r = AB.rods[i], rod = document.createElement('div'); rod.className = 'rod';
     const hv = document.createElement('div'); hv.className = 'heaven';
-    const hb = document.createElement('button'); hb.className = 'bead five'; hb.setAttribute('aria-label', 'خرزة الخمسة');
-    hb.onclick = () => { r.h = 1 - r.h; abChanged() };
-    if (r.h) hv.append(Object.assign(document.createElement('span'), { className: 'sp' }));
+    const hb = document.createElement('button'); hb.className = 'bead five'; hb.setAttribute('aria-label', `خرزة الخمسة في ${PLACE[i]}`);
+    abDrag(hb, dir => { r.h = dir === 0 ? 1 - r.h : dir < 0 ? 0 : 1 });
     hv.append(hb);
     const beam = document.createElement('div'); beam.className = 'beam'; if (i === 0) beam.innerHTML = '<i></i>';
     const ea = document.createElement('div'); ea.className = 'earth';
+    const eb = [];
     for (let k = 0; k < 4; k++) {
-      if (k === r.e) ea.append(Object.assign(document.createElement('span'), { className: 'sp' }));
-      const b = document.createElement('button'); b.className = 'bead'; b.setAttribute('aria-label', 'خرزة الواحد');
-      b.onclick = () => { r.e = k < r.e ? k : k + 1; abChanged() };
-      ea.append(b);
+      const b = document.createElement('button'); b.className = 'bead'; b.setAttribute('aria-label', `خرزة الواحد ${k + 1} في ${PLACE[i]}`);
+      abDrag(b, dir => {
+        const on = k < r.e;
+        if (dir < 0 || (dir === 0 && !on)) r.e = Math.max(r.e, k + 1);   // up toward the beam: this bead and the ones above it count
+        else r.e = Math.min(r.e, k);                                    // down: this bead and the ones below it stop counting
+      });
+      ea.append(b); eb.push(b);
     }
-    if (r.e === 4) ea.append(Object.assign(document.createElement('span'), { className: 'sp' }));
     rod.append(hv, beam, ea, Object.assign(document.createElement('b'), { textContent: PLACE[i] }));
     box.append(rod);
+    AB.el[i] = { hb, eb };
   }
+  abPlace();
+}
+function abPlace() {
+  AB.rods.forEach((r, i) => {
+    const e = AB.el[i]; if (!e) return;
+    e.hb.style.top = (r.h ? HV_H - BH : 0) + 'px';
+    e.eb.forEach((b, k) => { b.style.top = (k < r.e ? k * BH : EA_H - (4 - k) * BH) + 'px' });
+  });
   $('abVal').textContent = AB.mode === 'read' ? '' : fmt(abValue());
 }
-function abChanged() { abRender(); if (AB.mode === 'free') say($('abMsg'), '') }
+function abDrag(el, act) {
+  let y0 = null;
+  el.addEventListener('pointerdown', e => { if (AB.mode === 'read') return; y0 = e.clientY; el.setPointerCapture(e.pointerId); e.preventDefault() });
+  el.addEventListener('pointerup', e => {
+    if (y0 === null) return; const dy = e.clientY - y0; y0 = null;
+    act(Math.abs(dy) < 8 ? 0 : dy < 0 ? -1 : 1);   // 0 = tap, -1 = dragged up, 1 = dragged down
+    abPlace(); if (AB.mode === 'free') say($('abMsg'), '');
+  });
+  el.addEventListener('pointercancel', () => { y0 = null });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); act(0); abPlace() } });
+}
+const abRender = abBuild;
 function abRound() {
   const max = 10 ** AB.lv - 1; AB.target = rand(AB.lv === 1 ? 1 : 10 ** (AB.lv - 1), max);
   say($('abMsg'), ''); $('abChoices').innerHTML = '';
@@ -1427,8 +1459,27 @@ function hdDraw() {
   $('hdLearn').querySelectorAll('[data-hd]').forEach(b => b.onclick = () => {
     const i = +b.dataset.hd; if (!HD.done.includes(i)) { HD.done.push(i); store.set('hadithDone', HD.done); addStar() } hdDraw();
   });
-  $('hdLearn').hidden = HD.mode !== 'learn'; $('hdQuiz').hidden = HD.mode !== 'quiz';
+  $('hdLearn').hidden = HD.mode !== 'learn'; $('hdQuiz').hidden = HD.mode !== 'quiz'; $('arbList').hidden = HD.mode !== 'arb';
+  $('hdRule').textContent = HD.mode === 'arb'
+    ? 'الأربعون النووية: ٤٢ حديث جمعها الإمام النووي، رحمه الله. اقرأها مع المعلّم أو الشيخ واحفظها حديث حديث.'
+    : 'أحاديث قصيرة من صحيح البخاري ومسلم. اقرأ الحديث مع بابا أو ماما أو المعلّم، وكرّره لحد ما تحفظه.';
+  if (HD.mode === 'arb') arbDraw();
   if (HD.mode === 'quiz') hdRound();
+}
+const ARB = { done: store.get('arbDone', []) };
+function arbDraw() {
+  const list = window.ARBAEEN || [];
+  if (!list.length) { $('arbList').innerHTML = '<p class="note">الأحاديث مش موجودة في النسخة دي.</p>'; return }
+  $('arbList').innerHTML = list.map(h => {
+    const done = ARB.done.includes(h.n);
+    return `<div class="hd${done ? ' done' : ''}"><div class="row2"><b style="color:var(--acc)">${h.title}</b></div>
+      <div class="arbtxt">${h.text.replace(/\n/g, '<br>')}</div><div class="src">${h.src}</div>
+      <div class="row2"><span></span><button class="btn${done ? '' : ' go'}" data-arb="${h.n}">${done ? '✓ حفظته' : 'حفظته؟ دوس هنا'}</button></div></div>`;
+  }).join('');
+  $('arbList').querySelectorAll('[data-arb]').forEach(b => b.onclick = () => {
+    const n = +b.dataset.arb; if (!ARB.done.includes(n)) { ARB.done.push(n); store.set('arbDone', ARB.done); addStar() }
+    const y = window.scrollY; arbDraw(); window.scrollTo(0, y);
+  });
 }
 function hdRound() {
   const i = rand(0, HADITH.length - 1), words = HADITH[i].t.split(' '), last = words.pop();
@@ -1540,11 +1591,12 @@ $('ptList').innerHTML = '<h2>ركن الأهل</h2>' +
 $('ptList').querySelectorAll('[data-vid]').forEach(b => b.onclick = () => parentGate('https://www.youtube.com/watch?v=' + SORO[+b.dataset.vid].id));
 
 // ===================== ROUTING =====================
+const SORO_ICON = '<svg class="soro" viewBox="0 0 40 28" aria-hidden="true"><rect x="1" y="1" width="38" height="26" rx="4" fill="#8a5a35"/><rect x="3" y="9" width="34" height="2.4" fill="#3a2b4a"/><g fill="#d9c3a5"><rect x="6.4" y="3" width="1.2" height="22"/><rect x="13.4" y="3" width="1.2" height="22"/><rect x="20.4" y="3" width="1.2" height="22"/><rect x="27.4" y="3" width="1.2" height="22"/><rect x="34.4" y="3" width="1.2" height="22"/></g><g fill="#7b3fe4"><ellipse cx="7" cy="5.5" rx="3" ry="1.8"/><ellipse cx="14" cy="7.3" rx="3" ry="1.8"/><ellipse cx="21" cy="5.5" rx="3" ry="1.8"/><ellipse cx="28" cy="7.3" rx="3" ry="1.8"/><ellipse cx="35" cy="5.5" rx="3" ry="1.8"/></g><g fill="#e8693a"><ellipse cx="7" cy="13.6" rx="3" ry="1.8"/><ellipse cx="7" cy="17.4" rx="3" ry="1.8"/><ellipse cx="14" cy="20" rx="3" ry="1.8"/><ellipse cx="14" cy="23.6" rx="3" ry="1.8"/><ellipse cx="21" cy="13.6" rx="3" ry="1.8"/><ellipse cx="21" cy="23.6" rx="3" ry="1.8"/><ellipse cx="28" cy="13.6" rx="3" ry="1.8"/><ellipse cx="28" cy="17.4" rx="3" ry="1.8"/><ellipse cx="28" cy="21.2" rx="3" ry="1.8"/><ellipse cx="35" cy="23.6" rx="3" ry="1.8"/></g></svg>';
 const SUBJECTS = {
   ar: { title: 'عربي', tabs: [['ar-letters', 'أ', 'الحروف'], ['ar-harakat', 'بَ', 'الحركات'], ['ar-forms', 'ـبـ', 'مواضع الحرف'], ['ar-read', 'كَتَبَ', 'اقرأ'], ['ar-first', '🐰', 'أول حرف']] },
   en: { title: 'English', tabs: [['en-letters', 'A', 'Letters'], ['en-first', 'B', 'First letter'], ['en-case', 'Aa', 'Big & small'], ['en-math', '123', 'Math']] },
   deen: { title: 'أخلاقي', tabs: [['hadith', '📖', 'أحاديث'], ['manners', '🌱', 'آداب']] },
-  math: { title: 'حساب', tabs: [['math-lessons', '📘', 'الدروس'], ['mental', '⚡', 'حساب ذهني'], ['abacus', '🧮', 'العدّاد'], ['count', '١', 'عُدّ'], ['complete', '٢', 'أكمل'], ['neighbors', '٣', 'السابق واللاحق'], ['compare', '٤', 'أكبر وأصغر'], ['line', '٥', 'خط الأعداد']] }
+  math: { title: 'حساب', tabs: [['math-lessons', '📘', 'الدروس'], ['mental', '⚡', 'حساب ذهني'], ['abacus', SORO_ICON, 'العدّاد'], ['count', '١', 'عُدّ'], ['complete', '٢', 'أكمل'], ['neighbors', '٣', 'السابق واللاحق'], ['compare', '٤', 'أكبر وأصغر'], ['line', '٥', 'خط الأعداد']] }
 };
 const ROUTES = {}; for (const [s, d] of Object.entries(SUBJECTS)) d.tabs.forEach(t => ROUTES[t[0]] = s);
 let curSub = null;
@@ -1556,7 +1608,7 @@ function route() {
   document.body.dataset.sub = sub || '';
   $('homeBtn').hidden = cur === 'home';
   $('logo').hidden = !$('homeBtn').hidden;
-  $('mathSettings').hidden = sub !== 'math' || cur === 'line' || cur === 'math-lessons';
+  $('mathSettings').hidden = sub !== 'math' || ['line', 'math-lessons', 'abacus', 'mental'].includes(cur);
   $('appTitle').textContent = sub ? SUBJECTS[sub].title : cur === 'about' ? 'عن التطبيق' : cur === 'studio' ? 'استوديو الأصوات' : cur === 'parents' ? 'ركن الأهل' : 'علّمني';
   $('appTitle').lang = sub === 'en' ? 'en' : 'ar';
   const tabs = $('tabs'); tabs.hidden = !sub;

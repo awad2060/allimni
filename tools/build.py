@@ -23,6 +23,13 @@ man_file = WWW / "audio" / "manifest.json"
 manifest = json.loads(man_file.read_text(encoding="utf-8-sig")) if man_file.exists() else {}
 # the clip list goes inside the page, so sounds also work when index.html is opened straight from disk
 body = "<script>window.CLIPS_EMBED = " + json.dumps(manifest, ensure_ascii=False) + ";</script>\n" + body
+# الأربعون النووية (tools/arbaeen.json from get_arbaeen.py): the source goes on its own line, not inside the text
+arb_file = Path(__file__).resolve().parent / "arbaeen.json"
+if arb_file.exists():
+    arb = json.loads(arb_file.read_text(encoding="utf-8-sig"))
+    for it in arb:
+        it["text"] = re.sub(r"\s*\((?:رواه|حديث)[^)]*\)\.?", "", it["text"]).strip()
+    body = "<script>window.ARBAEEN = " + json.dumps(arb, ensure_ascii=False) + ";</script>\n" + body
 head = (SRC / "head.html").read_text(encoding="utf-8")
 tail = (SRC / "tail.html").read_text(encoding="utf-8")
 html = head + "\n" + body + "\n" + tail
