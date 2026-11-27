@@ -115,6 +115,19 @@ h1 { margin: 0; font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 800 }
 .card .word b { color: var(--acc) }
 .card .lname { color: var(--muted); font-size: 1.1rem }
 
+/* welcome screen (plays the opening in her voice on the first tap) */
+.welcome { position: fixed; inset: 0; z-index: 50; background: var(--bg); display: grid; place-items: center;
+  padding: calc(env(safe-area-inset-top, 0px) + 24px) max(16px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 24px) max(16px, env(safe-area-inset-left, 0px));
+  background-image: radial-gradient(circle at 100% 0, var(--blob) 0 160px, transparent 161px), radial-gradient(circle at 0 100%, color-mix(in srgb, var(--brand) 20%, transparent) 0 180px, transparent 181px) }
+.welcome.out { opacity: 0; pointer-events: none; transition: opacity .4s }
+.wbox { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; max-width: 420px }
+.wlogo { width: 120px; height: 120px; border-radius: 34px; background: var(--brand); display: grid; place-items: center; box-shadow: var(--shadow) }
+.wlogo svg { width: 84%; height: 84% }
+.wtitle { margin: 6px 0 0; font-size: clamp(3.4rem, 16vw, 5rem); line-height: 1.1; color: var(--brand) }
+.wsub { margin: 0; font-size: 1.3rem; font-weight: 800; color: var(--muted) }
+.wstart { margin-top: 18px; border: 0; border-radius: 999px; padding: 14px 44px; background: var(--mid); color: #fff; font: 800 1.7rem var(--font); box-shadow: var(--shadow); cursor: pointer }
+.wded { margin: 18px 0 0; color: var(--muted); font-size: 1rem }
+
 /* harakat, letter forms, reading */
 .tabs.many { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr) }
 .chips { display: flex; flex-wrap: wrap; gap: 8px }
@@ -122,6 +135,7 @@ h1 { margin: 0; font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 800 }
 .chips button[aria-pressed="true"] { background: var(--acc); color: #fff }
 .rule { margin: 0; background: color-mix(in srgb, var(--acc) 10%, var(--paper)); border-radius: 18px; padding: 12px 16px; font-size: 1.1rem; line-height: 1.7 }
 .rule b { color: var(--acc) }
+.abc.syl .sylcell { background: var(--paper); color: var(--acc); border-radius: 16px; box-shadow: var(--shadow); text-align: center; font: 800 clamp(1.7rem, 7.5vw, 2.5rem)/1.6 var(--font); padding: 4px 0 }
 .abc.syl button { font-size: clamp(1.7rem, 7.5vw, 2.5rem); line-height: 1.6; aspect-ratio: auto; padding: 4px 0 }
 .choices.syl button { font-size: clamp(2.2rem, 10vw, 3.4rem); line-height: 1.7 }
 .forms { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px }
@@ -214,6 +228,16 @@ button:disabled { cursor: default }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important } }
 </style>
 
+<div class="welcome" id="welcome" dir="rtl">
+  <div class="wbox">
+    <div class="wlogo" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="12.5" r="7.5" fill="#ffd0b5"/><circle cx="21" cy="19.5" r="7.5" fill="#3fb6e4"/><text x="16" y="24" text-anchor="middle" font-size="19" font-weight="800" fill="#fff" stroke="#7b3fe4" stroke-width="1.2" paint-order="stroke" font-family="Baloo Bhaijaan 2, Tahoma">أ</text></svg></div>
+    <h1 class="wtitle">علّمني</h1>
+    <p class="wsub">عربي · English · حساب</p>
+    <button class="wstart" id="wStart">▶ يلا نبدأ</button>
+    <p class="wded">صدقة جارية عن روح الأستاذة / منى عبد الرحمن الفحار</p>
+  </div>
+</div>
+
 <div class="wrap" dir="rtl">
   <header>
     <div class="brand">
@@ -241,6 +265,7 @@ button:disabled { cursor: default }
       <span class="dua">اللهم اغفر لها وارحمها، واجعل كل حرف يتعلّمه طفل من هنا في ميزان حسناتها</span>
       <button class="btn" id="dedPlay" hidden style="align-self:center;margin-top:6px">▶ اسمع</button>
     </div>
+    <p class="note">«علّمني» وسيلة مساعدة للتدريب، ولا يغني عن المعلّم ومتابعة الأهل.</p>
     <div class="tools"><a class="btn" href="#about" style="text-decoration:none">عن التطبيق والخصوصية</a></div>
   </section>
 
@@ -248,7 +273,8 @@ button:disabled { cursor: default }
   <section class="panel" id="p-about" hidden>
     <div class="about">
       <h2>عن «علّمني»</h2>
-      <p>«علّمني» تطبيق مجاني للأطفال من ٤ لـ ٧ سنين، بيعلّم الحروف العربي والإنجليزي والحساب بالصور والصوت. التطبيق صدقة جارية عن روح الأستاذة / منى عبد الرحمن الفحار.</p>
+      <p>«علّمني» تطبيق مجاني للأطفال من ٤ لـ ٧ سنين، بيدرّبهم على الحروف العربي والإنجليزي والحساب بالصور والتمارين، وبيشجّعهم بصوت الأستاذة. التطبيق صدقة جارية عن روح الأستاذة / منى عبد الرحمن الفحار.</p>
+      <p><b>تنبيه:</b> التطبيق وسيلة مساعدة للتدريب والمراجعة، ولا يغني عن المعلّم. نطق الحروف والحركات يتعلّمه الطفل من المعلّم أو من الأهل، والتطبيق بيساعده يتمرّن عليه.</p>
       <h2>الخصوصية</h2>
       <ul>
         <li>مفيش إعلانات ومفيش مشتريات جوه التطبيق.</li>
@@ -258,7 +284,7 @@ button:disabled { cursor: default }
       </ul>
       <p class="ver">الإصدار ١٫٠</p>
     </div>
-    <div class="tools"><button class="btn" id="resetStars">صفّر النجوم</button><a class="btn" href="#studio" id="studioLink" style="text-decoration:none">استوديو الأصوات (للكبار)</a><a class="btn go" href="#home" style="text-decoration:none">رجوع للرئيسية</a></div>
+    <div class="tools"><button class="btn" id="resetStars">صفّر النجوم</button><a class="btn go" href="#home" style="text-decoration:none">رجوع للرئيسية</a></div>
     <div class="msg" id="aboutMsg"></div>
   </section>
 
@@ -286,7 +312,7 @@ button:disabled { cursor: default }
     <div class="tag">الحروف</div>
     <div class="card" id="arCard"></div>
     <div class="abc" id="arAbc"></div>
-    <p class="note">دوس على أي حرف عشان تشوف صورته وتسمعه</p>
+    <p class="note">دوس على أي حرف عشان تشوف صورته وكلمته</p>
   </section>
   <section class="panel" id="p-ar-harakat" hidden>
     <div class="tag">الحركات</div>
@@ -300,15 +326,13 @@ button:disabled { cursor: default }
     </div>
     <div id="hvLearn">
       <div class="abc syl" id="hvGrid"></div>
-      <p class="note">دوس على أي حرف عشان تسمع صوته</p>
+      <p class="note">اقرأ الحروف دي مع المعلّم أو مع بابا وماما</p>
     </div>
     <div id="hvQuiz" class="panel" hidden>
-      <p class="question">اسمع ودوس على الصوت الصح</p>
-      <button class="listen" id="hvListen" aria-label="اسمع">🔊</button>
-      <p class="spoken" id="hvSpoken"></p>
+      <p class="question" id="hvQ"></p>
       <div class="choices syl" id="hvChoices"></div>
       <div class="msg" id="hvMsg"></div>
-      <div class="tools"><button class="btn" id="hvShow">مش سامع؟ وريني</button><button class="btn go" id="hvNext">سؤال جديد</button></div>
+      <div class="tools"><button class="btn go" id="hvNext">سؤال جديد</button></div>
     </div>
   </section>
 
@@ -317,7 +341,7 @@ button:disabled { cursor: default }
     <p class="rule">الحرف بيتغيّر شكله حسب مكانه في الكلمة: في الأول، أو في النص، أو في الآخر.</p>
     <div class="forms" id="fmRow"></div>
     <p class="note" id="fmNote"></p>
-    <div class="tools"><button class="btn" id="fmPrev">→ الحرف اللي قبله</button><button class="btn" id="fmSay">اسمع</button><button class="btn" id="fmNext">الحرف اللي بعده ←</button></div>
+    <div class="tools"><button class="btn" id="fmPrev">→ الحرف اللي قبله</button><button class="btn" id="fmNext">الحرف اللي بعده ←</button></div>
     <p class="question">الشكل ده لأنهي حرف؟</p>
     <div class="seq"><div class="bubble" id="fmAsk"></div></div>
     <div class="choices" id="fmChoices"></div>
@@ -332,7 +356,7 @@ button:disabled { cursor: default }
     <div class="parts" id="rdParts"></div>
     <div class="whole" id="rdWhole"></div>
     <div class="msg" id="rdMsg"></div>
-    <div class="tools"><button class="btn" id="rdSay">اقرأ الكلمة كلها 🔊</button><button class="btn go" id="rdNext">كلمة جديدة</button></div>
+    <div class="tools"><button class="btn" id="rdSay">وريني الكلمة كلها</button><button class="btn go" id="rdNext">كلمة جديدة</button></div>
   </section>
 
   <section class="panel" id="p-ar-first" hidden>
@@ -341,16 +365,7 @@ button:disabled { cursor: default }
     <div class="picq" id="arPic"></div>
     <div class="choices" id="arPicChoices"></div>
     <div class="msg" id="arPicMsg"></div>
-    <div class="tools"><button class="btn" id="arPicSay">اسمع الكلمة</button><button class="btn go" id="arPicNext">سؤال جديد</button></div>
-  </section>
-  <section class="panel" id="p-ar-listen" hidden>
-    <div class="tag">اسمع واختار</div>
-    <p class="question">اسمع الحرف ودوس عليه</p>
-    <button class="listen" id="arListen" aria-label="اسمع الحرف">🔊</button>
-    <p class="spoken" id="arSpoken"></p>
-    <div class="choices" id="arListenChoices"></div>
-    <div class="msg" id="arListenMsg"></div>
-    <div class="tools"><button class="btn" id="arShow">مش سامع؟ اكتبه لي</button><button class="btn go" id="arListenNext">سؤال جديد</button></div>
+    <div class="tools"><button class="btn go" id="arPicNext">سؤال جديد</button></div>
   </section>
 
   <!-- ===== English ===== -->
@@ -358,7 +373,7 @@ button:disabled { cursor: default }
     <div class="tag">Letters</div>
     <div class="card" id="enCard"></div>
     <div class="abc" id="enAbc"></div>
-    <p class="note">Tap a letter to see and hear it · <span lang="ar" dir="rtl">دوس على الحرف</span></p>
+    <p class="note">Tap a letter to see its picture · <span lang="ar" dir="rtl">دوس على الحرف</span></p>
   </section>
   <section class="panel" id="p-en-first" lang="en" dir="ltr" hidden>
     <div class="tag">First letter</div>
@@ -366,16 +381,7 @@ button:disabled { cursor: default }
     <div class="picq" id="enPic"></div>
     <div class="choices" id="enPicChoices"></div>
     <div class="msg" id="enPicMsg"></div>
-    <div class="tools"><button class="btn" id="enPicSay">Hear the word</button><button class="btn go" id="enPicNext">New question</button></div>
-  </section>
-  <section class="panel" id="p-en-listen" lang="en" dir="ltr" hidden>
-    <div class="tag">Listen</div>
-    <p class="question">Listen and tap the letter</p>
-    <button class="listen" id="enListen" aria-label="Hear the letter">🔊</button>
-    <p class="spoken" id="enSpoken"></p>
-    <div class="choices" id="enListenChoices"></div>
-    <div class="msg" id="enListenMsg"></div>
-    <div class="tools"><button class="btn" id="enShow">Can't hear? Show me</button><button class="btn go" id="enListenNext">New question</button></div>
+    <div class="tools"><button class="btn go" id="enPicNext">New question</button></div>
   </section>
   <section class="panel" id="p-en-case" lang="en" dir="ltr" hidden>
     <div class="tag">Big &amp; small</div>
@@ -437,7 +443,7 @@ button:disabled { cursor: default }
     </div>
     <div class="choices" id="choices"></div>
     <div class="msg" id="msg"></div>
-    <div class="tools"><button class="btn" id="hint">ساعدني</button><button class="btn" id="say">اسمع السؤال</button><button class="btn go" id="next">سؤال جديد</button></div>
+    <div class="tools"><button class="btn" id="hint">ساعدني</button><button class="btn go" id="next">سؤال جديد</button></div>
   </section>
 
   <section class="panel" id="p-compare" hidden>
@@ -490,8 +496,7 @@ const pickN = (arr, n, must) => { const rest = shuffle(arr.filter(x => x !== mus
 const picMax = () => Math.min(S.max, 20);
 
 // inside the Android app, speech goes through the native text-to-speech plugin
-const NATIVE_TTS = window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.Plugins && window.Capacitor.Plugins.TextToSpeech;
-function hasVoice(lang) { if (NATIVE_TTS) return true; try { return speechSynthesis.getVoices().some(v => v.lang && v.lang.toLowerCase().startsWith(lang)) } catch { return false } }
+const NATIVE_TTS = null;
 // recorded clips first (audio/manifest.json, made in the studio), device voice as fallback
 let CLIPS = window.CLIPS_EMBED || {}, curAudio = null, seqTimer = null;
 function showDedPlay() { const b = document.getElementById('dedPlay'); if (b) b.hidden = !CLIPS['ar:__dedication'] }
@@ -507,42 +512,25 @@ function stopAll() {
 function playClip(file, done) {
   try { curAudio = new Audio('audio/' + file); curAudio.onended = done || null; curAudio.play().catch(() => {}); return true } catch { return false }
 }
-// speak('بَ') or speak(['ألف', 'أسد']) — a list plays one after the other
-function speak(text, lang = 'ar') {
+// The app does not pronounce letters or words (the teacher does). Sound is only encouragement in her voice.
+const CHEERS = {
+  good: { ar: ['أحسنت', 'برافو عليك', 'شاطر', 'ممتاز', 'هايل يا بطل'], en: ['Great job', 'Well done', 'Excellent'] },
+  again: { ar: ['حاول تاني', 'فكّر تاني، إنت تقدر'], en: ['Try again'] }
+};
+const subLang = () => document.body.dataset.sub === 'en' ? 'en' : 'ar';
+function cheer(kind) {
   if (!S.sound) return;
-  stopAll();
-  const list = Array.isArray(text) ? text : [text];
-  const files = list.map(t => CLIPS[clipKey(t, lang)]);
-  if (files.every(Boolean)) {
-    let i = 0; const next = () => { if (i < files.length) playClip(files[i++], () => { seqTimer = setTimeout(next, 250) }) }; next();
-    return;
-  }
-  ttsSpeak(list.join(lang === 'en' ? '. ' : '، '), lang);
+  const lang = subLang(), pool = CHEERS[kind][lang].filter(t => CLIPS[clipKey(t, lang)]);
+  if (!pool.length) return;
+  stopAll(); playClip(CLIPS[clipKey(pool[rand(0, pool.length - 1)], lang)]);
 }
-function bestVoice(lang) {
-  try {
-    const vs = speechSynthesis.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith(lang));
-    const pref = lang === 'en' ? ['en-us', 'en-gb'] : ['ar-eg', 'ar-sa', 'ar'];
-    const score = v => (/natural|online|neural|google/i.test(v.name) ? 10 : 0) + (pref.indexOf(v.lang.toLowerCase()) >= 0 ? 5 - pref.indexOf(v.lang.toLowerCase()) : 0);
-    return vs.sort((a, b) => score(b) - score(a))[0] || null;
-  } catch { return null }
-}
-function ttsSpeak(text, lang = 'ar') {
-  if (NATIVE_TTS) {
-    if (!S.sound) return;
-    NATIVE_TTS.stop().catch(() => {}).finally(() =>
-      NATIVE_TTS.speak({ text, lang: lang === 'en' ? 'en-US' : 'ar-EG', rate: 0.85, pitch: 1.05, volume: 1, category: 'ambient' }).catch(() => {}));
-    return;
-  }
-  try {
-    const sy = window.speechSynthesis; if (!sy || !S.sound) return;
-    sy.cancel();
-    const u = new SpeechSynthesisUtterance(text); u.lang = lang === 'en' ? 'en-US' : 'ar'; u.rate = 0.85;
-    const v = bestVoice(lang); if (v) { u.voice = v; u.lang = v.lang }
-    sy.speak(u);
-  } catch {}
-}
-try { speechSynthesis.getVoices() } catch {}
+if (location.hash && location.hash !== '#') $('welcome').hidden = true;   // opened on a specific screen: skip the welcome
+$('wStart').onclick = () => {
+  $('welcome').classList.add('out'); setTimeout(() => { $('welcome').hidden = true }, 450);
+  if (S.sound && CLIPS['ar:__opening']) { stopAll(); playClip(CLIPS['ar:__opening']) }
+};
+function speak() {}            // letters and words are not spoken
+function ttsSpeak() {}
 function showStars() {
   $('score').textContent = '★ ' + fmt(S.stars);
   $('st-ar').textContent = '★ ' + fmt(S.sub.ar || 0);
@@ -552,9 +540,10 @@ function showStars() {
 function addStar() {
   S.stars++; store.set('stars', S.stars);
   const k = document.body.dataset.sub; if (k) { S.sub[k] = (S.sub[k] || 0) + 1; store.set('subStars', S.sub) }
+  cheer('good');
   showStars();
 }
-function say(el, text, bad) { el.className = 'msg' + (bad ? ' bad' : ''); el.textContent = text }
+function say(el, text, bad) { el.className = 'msg' + (bad ? ' bad' : ''); el.textContent = text; if (bad && text) cheer('again') }
 
 function numberOptions(right, lo, hi, extra = []) {
   const opts = new Set([right]);
@@ -639,29 +628,10 @@ function firstRound(lang) {
   }, lang === 'en' ? (x => x + x.toLowerCase()) : (x => x));
 }
 
-// listen and pick
-const H = { ar: {}, en: {} };
-function listenRound(lang) {
-  const list = LANGS[lang].list;
-  let L; do { L = list[rand(0, list.length - 1)] } while (L === H[lang].L);
-  H[lang].L = L;
-  $(lang + 'Spoken').textContent = hasVoice(lang) || !window.speechSynthesis ? '' : '';
-  say($(lang + 'ListenMsg'), '');
-  renderChoices($(lang + 'ListenChoices'), pickN(list.map(x => x[0]), 4, L[0]), v => {
-    if (v === L[0]) { say($(lang + 'ListenMsg'), TXT[lang].right); addStar(); speak(lang === 'ar' ? 'أحسنت' : 'Great job', lang); setTimeout(() => listenRound(lang), 1600); return true }
-    say($(lang + 'ListenMsg'), TXT[lang].wrong, true); speak(L[1], lang); return false;
-  }, lang === 'en' ? (x => x + x.toLowerCase()) : (x => x));
-}
-function listenSay(lang) { speak(LANGS[lang].list.find(x => x === H[lang].L)[1], lang) }
-
 for (const lang of ['ar', 'en']) {
   buildAbc(lang);
   $(lang + 'PicNext').onclick = () => firstRound(lang);
-  $(lang + 'PicSay').onclick = () => speak(F[lang].L[2], lang);
-  $(lang + 'ListenNext').onclick = () => { listenRound(lang); listenSay(lang) };
-  $(lang + 'Listen').onclick = () => listenSay(lang);
-  $(lang + 'Show').onclick = () => { $(lang + 'Spoken').textContent = lang === 'ar' ? 'الحرف: ' + H[lang].L[1] : 'The letter sounds like: “' + H[lang].L[1] + '”' };
-  firstRound(lang); listenRound(lang);
+  firstRound(lang);
 }
 
 // ===================== ARABIC READING (order: fatha, kasra, damma, sukun, madd, tanween, shadda) =====================
@@ -669,15 +639,15 @@ const F_ = 'َ', K_ = 'ِ', D_ = 'ُ', S_ = 'ْ', SH = 'ّ', TF = 'ً', TK = 'ٍ
 const BASE = AR_NAMES.map(x => x[0]).map(l => l === 'أ' ? 'ء' : l);   // hamza stands for the alef row
 const seat = (l, h) => l === 'ء' ? (h === K_ ? 'إ' : 'أ') : l;          // hamza written on alef
 const LEVELS = [
-  { id: 'f', name: 'الفتحة', rule: 'الفتحة <b>خط صغير فوق الحرف</b>. بنفتح بُقّنا ونقول: بَ ، تَ ، ثَ', make: l => seat(l, F_) + F_ },
-  { id: 'k', name: 'الكسرة', rule: 'الكسرة <b>خط صغير تحت الحرف</b>. بنخفّض شفايفنا ونقول: بِ ، تِ ، ثِ', make: l => seat(l, K_) + K_ },
-  { id: 'd', name: 'الضمة', rule: 'الضمة <b>واو صغيرة فوق الحرف</b>. بنضمّ شفايفنا ونقول: بُ ، تُ ، ثُ', make: l => seat(l, D_) + D_ },
-  { id: 's', name: 'السكون', rule: 'السكون <b>دايرة صغيرة فوق الحرف</b>. الحرف بيسكت ومبيتحركش: أَبْ ، أَتْ ، أَثْ', make: l => l === 'ء' ? null : 'أَ' + l + S_ },
-  { id: 'ma', name: 'المد بالألف', rule: 'لما يجي بعد الحرف المفتوح <b>ألف</b> بنمدّ الصوت: بَا ، تَا ، ثَا', make: l => l === 'ء' ? 'آ' : l + F_ + 'ا' },
-  { id: 'mw', name: 'المد بالواو', rule: 'لما يجي بعد الحرف المضموم <b>واو</b> بنمدّ الصوت: بُو ، تُو ، ثُو', make: l => seat(l, D_) + D_ + 'و' },
-  { id: 'my', name: 'المد بالياء', rule: 'لما يجي بعد الحرف المكسور <b>ياء</b> بنمدّ الصوت: بِي ، تِي ، ثِي', make: l => seat(l, K_) + K_ + 'ي' },
-  { id: 't', name: 'التنوين', rule: 'التنوين <b>حركتين</b> فوق الحرف أو تحته، وبنقول في الآخر صوت نون: بٌ ، بٍ ، بًا', make: l => [seat(l, D_) + TD, seat(l, K_) + TK, seat(l, F_) + TF + 'ا'][rand(0, 2)] },
-  { id: 'sh', name: 'الشدة', rule: 'الشدة علامة شكلها <b>زي سنّة صغيرة</b>، يعني الحرف بيتنطق مرتين: أَبَّ ، أَتَّ', make: l => l === 'ء' ? null : 'أَ' + l + SH + F_ }
+  { id: 'f', name: 'الفتحة', q: 'بالفتحة', rule: 'الفتحة <b>خط صغير فوق الحرف</b>. بنفتح بُقّنا ونقول: بَ ، تَ ، ثَ', make: l => seat(l, F_) + F_ },
+  { id: 'k', name: 'الكسرة', q: 'بالكسرة', rule: 'الكسرة <b>خط صغير تحت الحرف</b>. بنخفّض شفايفنا ونقول: بِ ، تِ ، ثِ', make: l => seat(l, K_) + K_ },
+  { id: 'd', name: 'الضمة', q: 'بالضمة', rule: 'الضمة <b>واو صغيرة فوق الحرف</b>. بنضمّ شفايفنا ونقول: بُ ، تُ ، ثُ', make: l => seat(l, D_) + D_ },
+  { id: 's', name: 'السكون', q: 'بالسكون', rule: 'السكون <b>دايرة صغيرة فوق الحرف</b>. الحرف بيسكت ومبيتحركش: أَبْ ، أَتْ ، أَثْ', make: l => l === 'ء' ? null : 'أَ' + l + S_ },
+  { id: 'ma', name: 'المد بالألف', q: 'ممدود بالألف', rule: 'لما يجي بعد الحرف المفتوح <b>ألف</b> بنمدّ الصوت: بَا ، تَا ، ثَا', make: l => l === 'ء' ? 'آ' : l + F_ + 'ا' },
+  { id: 'mw', name: 'المد بالواو', q: 'ممدود بالواو', rule: 'لما يجي بعد الحرف المضموم <b>واو</b> بنمدّ الصوت: بُو ، تُو ، ثُو', make: l => seat(l, D_) + D_ + 'و' },
+  { id: 'my', name: 'المد بالياء', q: 'ممدود بالياء', rule: 'لما يجي بعد الحرف المكسور <b>ياء</b> بنمدّ الصوت: بِي ، تِي ، ثِي', make: l => seat(l, K_) + K_ + 'ي' },
+  { id: 't', name: 'التنوين', q: 'بالتنوين', rule: 'التنوين <b>حركتين</b> فوق الحرف أو تحته، وبنقول في الآخر صوت نون: بٌ ، بٍ ، بًا', make: l => [seat(l, D_) + TD, seat(l, K_) + TK, seat(l, F_) + TF + 'ا'][rand(0, 2)] },
+  { id: 'sh', name: 'الشدة', q: 'بالشدة', rule: 'الشدة علامة شكلها <b>زي سنّة صغيرة</b>، يعني الحرف بيتنطق مرتين: أَبَّ ، أَتَّ', make: l => l === 'ء' ? null : 'أَ' + l + SH + F_ }
 ];
 const H2 = { lv: 0, mode: 'learn' };
 function hvSyls(lv) { return BASE.map(l => LEVELS[lv].make(l)).filter(Boolean) }
@@ -686,7 +656,7 @@ function hvDraw() {
   [...$('hvLevels').children].forEach((b, i) => b.setAttribute('aria-pressed', i === H2.lv));
   $('hvRule').innerHTML = L.rule;
   const g = $('hvGrid'); g.innerHTML = '';
-  hvSyls(H2.lv).forEach(s => { const b = document.createElement('button'); b.textContent = s; b.onclick = () => speak(s); g.appendChild(b) });
+  hvSyls(H2.lv).forEach(s => { const b = document.createElement('div'); b.className = 'sylcell'; b.textContent = s; g.appendChild(b) });
   $('hvLearn').hidden = H2.mode !== 'learn'; $('hvQuiz').hidden = H2.mode !== 'quiz';
   if (H2.mode === 'quiz') hvRound();
 }
@@ -699,20 +669,20 @@ function hvRound() {
   const opts = shuffle(pool.filter(x => x !== right)).slice(0, 3);
   let guard = 0;
   while (opts.length < 3 && guard++ < 50) { const o = LEVELS[H2.lv].make(letters[rand(0, letters.length - 1)]); if (o && o !== right && !opts.includes(o)) opts.push(o) }
-  $('hvSpoken').textContent = ''; say($('hvMsg'), '');
+  const name = l === 'ء' ? 'الهمزة' : AR_NAMES[BASE.indexOf(l)][1];
+  $('hvQ').innerHTML = `فين حرف <b style="color:var(--acc)">${name}</b> ${LEVELS[H2.lv].q}؟`;
+  say($('hvMsg'), '');
   renderChoices($('hvChoices'), shuffle([right, ...opts]), v => {
-    if (v === right) { say($('hvMsg'), 'برافو! ★'); addStar(); speak('أحسنت'); setTimeout(() => { hvRound(); speak(H2.right) }, 1500); return true }
-    say($('hvMsg'), 'لأ… اسمع تاني كويس', true); speak(right); return false;
+    if (v === right) { say($('hvMsg'), 'برافو! ★'); addStar(); setTimeout(hvRound, 1500); return true }
+    say($('hvMsg'), 'لأ… بُصّ على العلامة كويس', true); return false;
   }, x => x);
 }
 LEVELS.forEach((L, i) => { const b = document.createElement('button'); b.textContent = L.name; b.onclick = () => { H2.lv = i; hvDraw() }; $('hvLevels').appendChild(b) });
 document.querySelectorAll('[data-hvmode]').forEach(b => b.addEventListener('click', () => {
   document.querySelectorAll('[data-hvmode]').forEach(x => x.setAttribute('aria-pressed', x === b));
-  H2.mode = b.dataset.hvmode; hvDraw(); if (H2.mode === 'quiz') speak(H2.right);
+  H2.mode = b.dataset.hvmode; hvDraw();
 }));
-$('hvListen').onclick = () => speak(H2.right);
-$('hvNext').onclick = () => { hvRound(); speak(H2.right) };
-$('hvShow').onclick = () => { $('hvSpoken').textContent = H2.right };
+$('hvNext').onclick = hvRound;
 hvDraw();
 
 // letter forms: beginning / middle / end
@@ -741,7 +711,6 @@ function fmRound() {
 }
 $('fmPrev').onclick = () => { FM.i = (FM.i + 27) % 28; fmDraw() };
 $('fmNext').onclick = () => { FM.i = (FM.i + 1) % 28; fmDraw() };
-$('fmSay').onclick = () => speak(AR_NAMES[FM.i][1]);
 $('fmQNext').onclick = fmRound;
 fmDraw(); fmRound();
 
@@ -786,16 +755,8 @@ function allClips() {
   const out = [], seen = new Set();
   const add = (group, t, lang = 'ar') => { if (!t) return; const key = clipKey(t, lang); if (seen.has(key)) return; seen.add(key); out.push({ group, key, text: String(t).trim(), lang }) };
   add('الإهداء', '__dedication');
-  add('تشجيع', 'أحسنت'); add('تشجيع', 'Great job', 'en');
-  AR_NAMES.forEach(x => add('أسماء الحروف', x[1]));
-  AR_WORDS.forEach(w => add('كلمات الصور', w));
-  LEVELS.forEach(lv => BASE.forEach(l => {
-    if (lv.id === 't') [seat(l, D_) + TD, seat(l, K_) + TK, seat(l, F_) + TF + 'ا'].forEach(s => add('الحركات: ' + lv.name, s));
-    else add('الحركات: ' + lv.name, lv.make(l));
-  }));
-  WORDS.forEach(W => W.list.forEach(w => { add('اقرأ: ' + W.name, w); parts(w).forEach(p => add('اقرأ: ' + W.name, p)) }));
-  EN_L.forEach(x => add('English: letters', x[1], 'en'));
-  EN_L.forEach(x => add('English: words', x[2], 'en'));
+  CHEERS.good.ar.forEach(t => add('تشجيع: إجابة صح', t)); CHEERS.good.en.forEach(t => add('تشجيع: إجابة صح', t, 'en'));
+  CHEERS.again.ar.forEach(t => add('تشجيع: حاول تاني', t)); CHEERS.again.en.forEach(t => add('تشجيع: حاول تاني', t, 'en'));
   return out;
 }
 window.allClips = allClips;
@@ -868,7 +829,6 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Enter') { e.preventDefault(); $('stSave').click() }
 });
 $('dedPlay').onclick = () => { stopAll(); if (CLIPS['ar:__dedication']) playClip(CLIPS['ar:__dedication']) };
-if (NATIVE_TTS) $('studioLink').hidden = true;
 
 // English upper/lower case
 const E = {};
@@ -968,7 +928,6 @@ function pick(v, right) {
 }
 $('next').onclick = newRound;
 $('hint').onclick = () => { setLine(S.n); location.hash = 'line' };
-$('say').onclick = () => speak(`ما هو العدد ${LABEL[S.step]} للعدد ${S.n}؟`);
 
 const SIGNS = {
   gt: { label: 'أكبر من', svg: '<polyline points="80,15 20,50 80,85"/>' },
@@ -1057,8 +1016,8 @@ $('nlNext').onclick = () => setLine(nlPos + 1);
 
 // ===================== ROUTING =====================
 const SUBJECTS = {
-  ar: { title: 'عربي', tabs: [['ar-letters', 'أ', 'الحروف'], ['ar-harakat', 'بَ', 'الحركات'], ['ar-forms', 'ـبـ', 'مواضع الحرف'], ['ar-read', 'كَتَبَ', 'اقرأ'], ['ar-first', '🐰', 'أول حرف'], ['ar-listen', '🔊', 'اسمع واختار']] },
-  en: { title: 'English', tabs: [['en-letters', 'A', 'Letters'], ['en-first', 'B', 'First letter'], ['en-listen', '🔊', 'Listen'], ['en-case', 'Aa', 'Big & small']] },
+  ar: { title: 'عربي', tabs: [['ar-letters', 'أ', 'الحروف'], ['ar-harakat', 'بَ', 'الحركات'], ['ar-forms', 'ـبـ', 'مواضع الحرف'], ['ar-read', 'كَتَبَ', 'اقرأ'], ['ar-first', '🐰', 'أول حرف']] },
+  en: { title: 'English', tabs: [['en-letters', 'A', 'Letters'], ['en-first', 'B', 'First letter'], ['en-case', 'Aa', 'Big & small']] },
   math: { title: 'حساب', tabs: [['count', '١', 'عُدّ'], ['complete', '٢', 'أكمل'], ['neighbors', '٣', 'السابق واللاحق'], ['compare', '٤', 'أكبر وأصغر'], ['line', '٥', 'خط الأعداد']] }
 };
 const ROUTES = {}; for (const [s, d] of Object.entries(SUBJECTS)) d.tabs.forEach(t => ROUTES[t[0]] = s);

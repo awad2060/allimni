@@ -28,9 +28,8 @@ jobs:
       - name: Create Android project
         run: npx cap add android
 
-      - name: Allow the text-to-speech engine (Android 11+)
+      - name: Portrait only
         run: |
-          sed -i 's#</manifest>#    <queries>\n        <intent>\n            <action android:name="android.intent.action.TTS_SERVICE" />\n        </intent>\n    </queries>\n</manifest>#' android/app/src/main/AndroidManifest.xml
           sed -i 's#android:name=".MainActivity"#android:name=".MainActivity"\n            android:screenOrientation="portrait"#' android/app/src/main/AndroidManifest.xml
 
       - name: App icon and splash screen

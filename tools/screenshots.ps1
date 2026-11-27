@@ -11,7 +11,7 @@ function Crop($src, $dst, $w, $h) {
   $g.DrawImage($im, (New-Object System.Drawing.Rectangle 0, 0, $w, $h), (New-Object System.Drawing.Rectangle 0, 0, $w, $h), 'Pixel'); $g.Dispose(); $im.Dispose()
   $b.Save($dst, [System.Drawing.Imaging.ImageFormat]::Png); $b.Dispose()
 }
-$screens = [ordered]@{ '01-home' = 'home'; '02-ar-letters' = 'ar-letters'; '03-ar-harakat' = 'ar-harakat'; '04-ar-forms' = 'ar-forms'; '05-ar-read' = 'ar-read'; '06-ar-first' = 'ar-first'; '07-en-first' = 'en-first'; '08-en-case' = 'en-case'; '09-count' = 'count'; '10-compare' = 'compare'; '11-line' = 'line'; '12-about' = 'about' }
+$screens = [ordered]@{ '00-welcome' = ''; '01-home' = 'home'; '02-ar-letters' = 'ar-letters'; '03-ar-harakat' = 'ar-harakat'; '04-ar-forms' = 'ar-forms'; '05-ar-read' = 'ar-read'; '06-ar-first' = 'ar-first'; '07-en-first' = 'en-first'; '08-en-case' = 'en-case'; '09-count' = 'count'; '10-compare' = 'compare'; '11-line' = 'line'; '12-about' = 'about' }
 foreach ($k in $screens.Keys) {
   $host_ = Join-Path $www "_shot.html"; $tmp = Join-Path $out "_tmp.png"
   [IO.File]::WriteAllText($host_, "<!doctype html><html><body style=`"margin:0;background:#fff`"><iframe src=`"index.html#$($screens[$k])`" style=`"border:0;width:412px;height:732px;display:block`"></iframe></body></html>", $utf8)
