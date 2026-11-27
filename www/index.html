@@ -213,6 +213,55 @@ body[data-sub="deen"] { --acc: var(--deen) }
 .tip h3 { margin: 0 0 2px; font-size: 1.2rem }
 .tip p { margin: 0; color: var(--muted) }
 
+/* ===== التصميم التراثي (the chosen look): deep green + gold on cream, light geometric pattern ===== */
+:root {
+  --bg: #f8f3e6; --paper: #fffcf3; --ink: #1f3a32; --muted: #6a7a6f; --line: #e6dcc3;
+  --brand: #0f5c4c; --blob: #efe3c2; --sun: #b8891f; --mid: #0f7a5f; --pink: #0f5c4c; --gold: #c99a2e;
+  --ar: #b5562e; --en: #2a6a8a; --math: #0f5c4c; --mental: #6b4f8a; --hadith: #8a6a1f; --deen: #3e7a3a;
+  --shadow: 0 4px 0 rgba(31,58,50,.12);
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #13231e; --paper: #1c2f28; --ink: #f3ecd8; --muted: #b9b29b; --line: #2f4a40;
+  --brand: #3fa58a; --blob: #2a3a2c; --sun: #d9b04a; --mid: #4cc9a0; --pink: #3fa58a; --gold: #d9b04a;
+  --ar: #c4663c; --en: #3b7fa3; --math: #1f7a64; --mental: #7d62a0; --hadith: #a07d2a; --deen: #4e8f48;
+  --shadow: 0 4px 0 rgba(0,0,0,.35); color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #13231e; --paper: #1c2f28; --ink: #f3ecd8; --muted: #b9b29b; --line: #2f4a40;
+  --brand: #3fa58a; --blob: #2a3a2c; --sun: #d9b04a; --mid: #4cc9a0; --pink: #3fa58a; --gold: #d9b04a;
+  --ar: #c4663c; --en: #3b7fa3; --math: #1f7a64; --mental: #7d62a0; --hadith: #a07d2a; --deen: #4e8f48;
+  --shadow: 0 4px 0 rgba(0,0,0,.35); color-scheme: dark }
+body {
+  background-color: var(--bg);
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 0 11px, color-mix(in srgb, var(--gold) 12%, transparent) 11.5px 12.5px, transparent 13px),
+    linear-gradient(45deg, transparent 47%, color-mix(in srgb, var(--gold) 9%, transparent) 48% 52%, transparent 53%),
+    linear-gradient(-45deg, transparent 47%, color-mix(in srgb, var(--gold) 9%, transparent) 48% 52%, transparent 53%);
+  background-size: 36px 36px; background-attachment: fixed;
+}
+h1, .wtitle { color: var(--brand) }
+.subj { border-radius: 22px; box-shadow: inset 0 0 0 3px rgba(255,255,255,.22), var(--shadow) }
+.dedication { border: 2px solid var(--gold); background: var(--paper) }
+.dedication .k { color: var(--gold) }
+.score { background: var(--gold) !important; color: #1f3a32 !important }
+.logo, .wlogo { background: var(--brand) }
+.welcome { background-image: radial-gradient(circle at 100% 0, var(--blob) 0 160px, transparent 161px), radial-gradient(circle at 0 100%, color-mix(in srgb, var(--brand) 15%, transparent) 0 180px, transparent 181px) }
+.wstart { background: var(--brand) }
+
+/* The app keeps the light heritage look on every device, even when the phone is in dark mode
+   (a deliberate single-theme design: the dark blocks above are overridden here). */
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #f8f3e6; --paper: #fffcf3; --ink: #1f3a32; --muted: #6a7a6f; --line: #e6dcc3;
+  --brand: #0f5c4c; --blob: #efe3c2; --sun: #b8891f; --mid: #0f7a5f; --pink: #0f5c4c; --gold: #c99a2e; --bad: #d62839;
+  --prev: #b5562e; --next: #2a6a8a;
+  --ar: #b5562e; --en: #2a6a8a; --math: #0f5c4c; --mental: #6b4f8a; --hadith: #8a6a1f; --deen: #3e7a3a;
+  --shadow: 0 4px 0 rgba(31,58,50,.12); color-scheme: light } }
+:root[data-theme="dark"] {
+  --bg: #f8f3e6; --paper: #fffcf3; --ink: #1f3a32; --muted: #6a7a6f; --line: #e6dcc3;
+  --brand: #0f5c4c; --blob: #efe3c2; --sun: #b8891f; --mid: #0f7a5f; --pink: #0f5c4c; --gold: #c99a2e; --bad: #d62839;
+  --prev: #b5562e; --next: #2a6a8a;
+  --ar: #b5562e; --en: #2a6a8a; --math: #0f5c4c; --mental: #6b4f8a; --hadith: #8a6a1f; --deen: #3e7a3a;
+  --shadow: 0 4px 0 rgba(31,58,50,.12); color-scheme: light }
+
 /* harakat, letter forms, reading */
 .tabs.many { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr) }
 .chips { display: flex; flex-wrap: wrap; gap: 8px }
@@ -315,7 +364,7 @@ button:disabled { cursor: default }
 
 <div class="welcome" id="welcome" dir="rtl">
   <div class="wbox">
-    <div class="wlogo" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="12.5" r="7.5" fill="#ffd0b5"/><circle cx="21" cy="19.5" r="7.5" fill="#3fb6e4"/><text x="16" y="24" text-anchor="middle" font-size="19" font-weight="800" fill="#fff" stroke="#7b3fe4" stroke-width="1.2" paint-order="stroke" font-family="Baloo Bhaijaan 2, Tahoma">أ</text></svg></div>
+    <div class="wlogo" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="12.5" r="7.5" fill="#e9cf8f"/><circle cx="21" cy="19.5" r="7.5" fill="#4fb09a"/><text x="16" y="24" text-anchor="middle" font-size="19" font-weight="800" fill="#fff" stroke="#0f5c4c" stroke-width="1.2" paint-order="stroke" font-family="Baloo Bhaijaan 2, Tahoma">أ</text></svg></div>
     <h1 class="wtitle">علّمني</h1>
     <p class="wsub">عربي · English · حساب</p>
     <button class="wstart" id="wStart">▶ يلا نبدأ</button>
@@ -327,7 +376,7 @@ button:disabled { cursor: default }
   <header>
     <div class="brand">
       <button class="home" id="homeBtn" aria-label="الرئيسية" hidden>⌂</button>
-      <div class="logo" id="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="13" r="7" fill="#ffd0b5"/><circle cx="21" cy="19" r="7" fill="#3fb6e4"/><text x="16" y="23" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Baloo Bhaijaan 2, Tahoma">أ</text></svg></div>
+      <div class="logo" id="logo" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="11" cy="13" r="7" fill="#e9cf8f"/><circle cx="21" cy="19" r="7" fill="#4fb09a"/><text x="16" y="23" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="Baloo Bhaijaan 2, Tahoma">أ</text></svg></div>
       <h1 id="appTitle">علّمني</h1>
     </div>
     <div class="hdr-r">
@@ -344,11 +393,11 @@ button:disabled { cursor: default }
       <a class="subj en" href="#en-letters" lang="en"><span class="glyph">A B C</span><span><span class="name">English</span><br><span class="what">Letters · Big &amp; small</span><br><span class="stars" id="st-en">★ 0</span></span></a>
       <a class="subj math" href="#math-lessons"><span class="glyph">١ ٢ ٣</span><span><span class="name">حساب</span><br><span class="what">دروس بالترتيب: العدّ والجمع والطرح</span><br><span class="stars" id="st-math">★ ٠</span></span></a>
       <a class="subj mentalc" href="#mental"><span class="glyph">⚡</span><span><span class="name">حساب ذهني</span><br><span class="what">حساب سريع والعدّاد</span><br><span class="stars" id="st-mental">★ ٠</span></span></a>
-      <a class="subj hadithc" href="#hadith"><span class="glyph">📖</span><span><span class="name">الحديث</span><br><span class="what">أحاديث قصيرة والأربعون النووية</span><br><span class="stars" id="st-hadith">★ ٠</span></span></a>
+      <a class="subj hadithc" href="#hadith"><span class="glyph">📖</span><span><span class="name">الحديث</span><br><span class="what">الأربعون النووية</span><br><span class="stars" id="st-hadith">★ ٠</span></span></a>
       <a class="subj deen" href="#manners"><span class="glyph">🌱</span><span><span class="name">أخلاقي</span><br><span class="what">آداب وسلوك</span><br><span class="stars" id="st-deen">★ ٠</span></span></a>
     </div>
     <p class="note">«علّمني» وسيلة مساعدة للتدريب، ولا يغني عن المعلّم ومتابعة الأهل.</p>
-    <div class="tools"><a class="btn" href="#parents" style="text-decoration:none">👨‍👩‍👧 ركن الأهل</a><a class="btn" href="#teacher" style="text-decoration:none">👩‍🏫 ركن المعلّمة</a><a class="btn" href="#about" style="text-decoration:none">عن التطبيق والخصوصية</a></div>
+    <div class="tools"><a class="btn" href="#parents" style="text-decoration:none">ركن الأهل 👨‍👩‍👧</a><a class="btn" href="#teacher" style="text-decoration:none">ركن المعلّمة 👩‍🏫</a><a class="btn" href="#about" style="text-decoration:none">عن التطبيق والخصوصية</a></div>
     <div class="dedication">
       <span class="k">صدقة جارية</span>
       <span class="who">على روح الأستاذة / منى عبد الرحمن الفحار</span>
@@ -491,13 +540,11 @@ button:disabled { cursor: default }
 
   <!-- ===== أخلاقي: أحاديث وآداب ===== -->
   <section class="panel" id="p-hadith" hidden>
-    <div class="tag">أحاديث نحفظها</div>
+    <div class="tag">الأربعون النووية</div>
     <p class="rule" id="hdRule">أحاديث قصيرة من صحيح البخاري ومسلم. اقرأ الحديث مع بابا أو ماما أو المعلّم، وكرّره لحد ما تحفظه.</p>
     <div class="settings">
       <div class="seg" role="group" aria-label="طريقة التمرين">
-        <button data-hdm="learn" aria-pressed="true">أحاديث قصيرة</button>
-        <button data-hdm="arb" aria-pressed="false">الأربعون النووية</button>
-        <button data-hdm="quiz" aria-pressed="false">كمّل الحديث</button>
+
       </div>
     </div>
     <div id="arbList" class="hds" hidden></div>
@@ -845,6 +892,7 @@ const AR_WORDS = ['أسد','بطة','تفاحة','ثوب','جمل','حمامة',
 const AR_NAMES = [['أ','ألف'],['ب','باء'],['ت','تاء'],['ث','ثاء'],['ج','جيم'],['ح','حاء'],['خ','خاء'],['د','دال'],['ذ','ذال'],['ر','راء'],['ز','زاي'],['س','سين'],['ش','شين'],['ص','صاد'],['ض','ضاد'],['ط','طاء'],['ظ','ظاء'],['ع','عين'],['غ','غين'],['ف','فاء'],['ق','قاف'],['ك','كاف'],['ل','لام'],['م','ميم'],['ن','نون'],['ه','هاء'],['و','واو'],['ي','ياء']];
 const AR_L = AR_NAMES.map(([l, n], i) => [l, n, AR_WORDS[i], 'img/ar-' + String(i + 1).padStart(2, '0') + '.jpg']);
 const EN_L = [['A','ay','Apple','img/en-a.jpg'],['B','bee','Ball','img/en-b.jpg'],['C','see','Cat','🐱'],['D','dee','Doll','🪆'],['E','ee','Egg','img/en-e.jpg'],['F','ef','Fish','🐟'],['G','jee','Girl','👧'],['H','aitch','Hen','🐔'],['I','eye','Insect','🐞'],['J','jay','Jacket','img/en-j.jpg'],['K','kay','Key','img/en-k.jpg'],['L','el','Lion','🦁'],['M','em','Moon','img/en-m.jpg'],['N','en','Nest','img/en-n.jpg'],['O','oh','Orange','img/en-o.jpg'],['P','pee','Pen','img/en-p.jpg'],['Q','cue','Queen','👸'],['R','ar','Rabbit','img/en-r.jpg'],['S','es','Sun','img/en-s.jpg'],['T','tee','Tree','img/en-t.jpg'],['U','you','Umbrella','img/en-u.jpg'],['V','vee','Van','img/en-v.jpg'],['W','double you','Watch','img/en-w.jpg'],['X','ex','Fox','🦊'],['Y','why','Yellow','img/en-y.jpg'],['Z','zee','Zoo','🦓']];
+const AR_SHOW = l => l === 'ه' ? 'هـ' : l;   // the letter هاء is shown as «هـ» like in school books
 const picHTML = L => L[3].startsWith('img/') ? `<img src="${L[3]}" alt="${L[2]}">` : L[3];
 const TXT = {
   ar: { right: 'برافو! ★', wrong: 'لأ… حاول تاني', starts: 'بتبدأ بحرف', speakCard: l => [l[1], l[2]] },
@@ -857,14 +905,14 @@ function letterCard(lang, i) {
   const word = lang === 'en' && L[0] === 'X'
     ? `Fo<b>x</b>`
     : `<b>${L[2][0]}</b>${L[2].slice(1)}`;
-  c.innerHTML = `<div class="big">${lang === 'en' ? L[0] + L[0].toLowerCase() : L[0]}</div>
+  c.innerHTML = `<div class="big">${lang === 'en' ? L[0] + L[0].toLowerCase() : AR_SHOW(L[0])}</div>
     <div><div class="pic">${picHTML(L)}</div><div class="word">${word}</div><div class="lname">${lang === 'en' && L[0] === 'X' ? 'x is at the end of fox' : (lang === 'ar' ? 'حرف ' + L[1] : '')}</div></div>`;
   [...$(lang + 'Abc').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
 }
 function buildAbc(lang) {
   const box = $(lang + 'Abc'); box.innerHTML = '';
   LANGS[lang].list.forEach((L, i) => {
-    const b = document.createElement('button'); b.textContent = lang === 'en' ? L[0] + L[0].toLowerCase() : L[0];
+    const b = document.createElement('button'); b.textContent = lang === 'en' ? L[0] + L[0].toLowerCase() : AR_SHOW(L[0]);
     b.onclick = () => { letterCard(lang, i); speak(TXT[lang].speakCard(L), lang) };
     box.appendChild(b);
   });
@@ -887,7 +935,7 @@ function firstRound(lang) {
       addStar(); speak([lang === 'ar' ? 'أحسنت' : 'Great job', L[2]], lang); setTimeout(() => firstRound(lang), 2000); return true;
     }
     say($(lang + 'PicMsg'), TXT[lang].wrong, true); return false;
-  }, lang === 'en' ? (x => x + x.toLowerCase()) : (x => x));
+  }, lang === 'en' ? (x => x + x.toLowerCase()) : AR_SHOW);
 }
 
 for (const lang of ['ar', 'en']) {
@@ -953,8 +1001,8 @@ const FORM_L = AR_NAMES.map(x => x[0] === 'أ' ? 'ا' : x[0]);
 const FM = { i: 1 };
 function forms(l) {
   if (l === 'ء') return [['ء', 'لوحده']];
-  if (NOJOIN.includes(l)) return [[l, 'لوحده'], [l, 'في الأول'], ['ـ' + l, 'في النص'], ['ـ' + l, 'في الآخر']];
-  return [[l, 'لوحده'], [l + 'ـ', 'في الأول'], ['ـ' + l + 'ـ', 'في النص'], ['ـ' + l, 'في الآخر']];
+  if (NOJOIN.includes(l)) return [[AR_SHOW(l), 'لوحده'], [l, 'في الأول'], ['ـ' + l, 'في النص'], ['ـ' + l, 'في الآخر']];
+  return [[AR_SHOW(l), 'لوحده'], [l + 'ـ', 'في الأول'], ['ـ' + l + 'ـ', 'في النص'], ['ـ' + l, 'في الآخر']];
 }
 function fmDraw() {
   const l = FORM_L[FM.i];
@@ -969,7 +1017,7 @@ function fmRound() {
   renderChoices($('fmChoices'), pickN(joiners, 4, l), v => {
     if (v === l) { $('fmAsk').className = 'bubble filled'; say($('fmMsg'), `برافو! ده حرف ${AR_NAMES[FORM_L.indexOf(l)][1]} ★`); addStar(); speak('أحسنت'); setTimeout(fmRound, 1800); return true }
     say($('fmMsg'), 'لأ… بُصّ على النُّقَط وشكل الحرف', true); return false;
-  }, x => x);
+  }, AR_SHOW);
 }
 $('fmPrev').onclick = () => { FM.i = (FM.i + 27) % 28; fmDraw() };
 $('fmNext').onclick = () => { FM.i = (FM.i + 1) % 28; fmDraw() };
@@ -1591,26 +1639,8 @@ $('enmNext').onclick = enmRound;
 enmDraw();
 
 // ===================== أحاديث نحفظها (from Sahih al-Bukhari and Sahih Muslim) =====================
-// src: متفق عليه = in both Bukhari and Muslim. Texts kept short and in their known wording.
-const HADITH = [
-  { t: 'إنَّما الأعمالُ بالنِّيَّاتِ', src: 'متفق عليه', m: 'ربنا بيبص على نيّتنا. لما نعمل حاجة حلوة عشان ربنا يحبّنا، ناخد ثواب كبير.' },
-  { t: 'الكلمةُ الطيِّبةُ صدقةٌ', src: 'متفق عليه', m: 'لما تقول كلمة حلوة لحد، زي «شكرًا» أو «ربنا يخلّيك»، كأنك اتصدّقت.' },
-  { t: 'لا تغضبْ', src: 'رواه البخاري', m: 'لما تزعل، اهدا واسكت شوية، ومتزعّقش.' },
-  { t: 'مَن لا يَرحَمْ لا يُرحَمْ', src: 'متفق عليه', m: 'اللي يرحم الناس والحيوانات، ربنا يرحمه.' },
-  { t: 'الدِّينُ النَّصيحةُ', src: 'رواه مسلم', m: 'المسلم بيحب الخير لغيره، وبينصحه بالكلام الحلو.' },
-  { t: 'الحياءُ مِنَ الإيمانِ', src: 'متفق عليه', m: 'الطفل المؤدّب اللي بيتكسف يعمل حاجة وحشة، ده من الإيمان.' },
-  { t: 'الطُّهورُ شَطرُ الإيمانِ', src: 'رواه مسلم', m: 'النظافة والوضوء نُص الإيمان. خليك دايمًا نضيف.' },
-  { t: 'اتَّقوا النارَ ولو بشِقِّ تمرةٍ', src: 'متفق عليه', m: 'اتصدّق ولو بحاجة صغيرة خالص، حتى نُص تمرة.' },
-  { t: 'خيرُكم مَن تعلَّمَ القرآنَ وعلَّمَه', src: 'رواه البخاري', m: 'أحسن الناس اللي بيتعلّم القرآن ويعلّمه لغيره.' },
-  { t: 'المسلمُ مَن سَلِمَ المسلمونَ مِن لسانِه ويدِه', src: 'متفق عليه', m: 'المسلم مبيأذيش حد، لا بكلمة وحشة ولا بإيده.' },
-  { t: 'يا غلامُ، سَمِّ اللهَ، وكُلْ بيمينِك، وكُلْ مِمّا يَليكَ', src: 'متفق عليه', m: 'قبل الأكل نقول «بسم الله»، وناكل بإيدنا اليمين، ومن الأكل اللي قدامنا.' },
-  { t: 'أحبُّ الأعمالِ إلى اللهِ أدومُها وإنْ قلَّ', src: 'متفق عليه', m: 'ربنا بيحب الحاجة الحلوة اللي بنعملها كل يوم، حتى لو صغيرة.' },
-  { t: 'إنَّ اللهَ رفيقٌ يُحبُّ الرِّفقَ في الأمرِ كلِّه', src: 'متفق عليه', m: 'خليك هادي وطيّب مع الناس، ربنا بيحب اللُّطف.' },
-  { t: 'لا يؤمنُ أحدُكم حتى يُحبَّ لأخيه ما يُحبُّ لنفسِه', src: 'متفق عليه', m: 'حب لصاحبك وأخوك الحاجة الحلوة اللي بتحبها لنفسك.' },
-  { t: 'مَن كان يؤمنُ باللهِ واليومِ الآخرِ فلْيَقُلْ خيرًا أو لِيَصمُتْ', src: 'متفق عليه', m: 'لو هتتكلم، قول كلام حلو. ولو مفيش كلام حلو، اسكت.' },
-  { t: 'ليس الشديدُ بالصُّرَعةِ، إنَّما الشديدُ الذي يَملِكُ نفسَه عندَ الغضبِ', src: 'متفق عليه', m: 'القوي بجد مش اللي بيضرب، القوي اللي بيهدا لما يزعل.' }
-];
-const HD = { mode: 'learn', done: store.get('hadithDone', []) };
+const HADITH = [];   // removed on purpose: the app shows only الأربعون النووية
+const HD = { mode: 'arb', done: store.get('hadithDone', []) };   // only الأربعون النووية is shown
 function hdDraw() {
   $('hdLearn').innerHTML = HADITH.map((h, i) => `<div class="hd${HD.done.includes(i) ? ' done' : ''}"><div class="txt">«${h.t}»</div><div class="src">${h.src}</div><div class="mean">${h.m}</div><div class="row2"><span></span><button class="btn${HD.done.includes(i) ? '' : ' go'}" data-hd="${i}">${HD.done.includes(i) ? '✓ حفظته' : 'حفظته؟ دوس هنا'}</button></div></div>`).join('');
   $('hdLearn').querySelectorAll('[data-hd]').forEach(b => b.onclick = () => {
@@ -1762,7 +1792,7 @@ const TIPS = [
   ['متقارنش بين إخواته', 'كل طفل ليه سرعته. قارنه بنفسه: «النهارده عرفت حروف أكتر من امبارح».'],
   ['حدّد وقت الشاشة', 'خلّي استخدام الموبايل قليل ومع وجودك، ومتسيبوش لوحده بالساعات. الطفل الصغير محتاج لعب وحركة أكتر.'],
   ['اسمعه للآخر', 'لما يحكيلك حاجة، بصّ في عينه واسمعه. ده بيبني ثقته في نفسه.'],
-  ['كلمة حلوة قبل النوم', 'احكوله قصة أو اقرأوا حديث من اللي في التطبيق قبل النوم، وخلّوه يكرّره معاكم.'],
+  ['كلمة حلوة قبل النوم', 'احكوله قصة أو اقرأوا حديث من الأربعين النووية قبل النوم، وخلّوه يكرّره معاكم.'],
   ['الحزم بهدوء', 'قواعد قليلة وواضحة، وتتطبّق كل يوم بنفس الطريقة، من غير ضرب ولا إهانة.'],
   ['المراجعة أهم من الجديد', 'قبل أي درس جديد راجعوا اللي فات. التكرار هو اللي بيثبّت الحفظ.'],
   ['ادعيله', 'الدعاء للأولاد بالهداية والتوفيق من أعظم أسباب صلاحهم.']
@@ -1802,7 +1832,7 @@ $('ptList').innerHTML = '<h2>ركن الأهل</h2>' +
    <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn go" href="#drills" style="text-decoration:none">تمارين العدّاد</a></div></div>` +
   '<h2 style="margin-top:14px">نصايح عامة</h2><p>نصايح بسيطة تساعدكم مع أولادكم وهما بيتعلّموا.</p>' +
   TIPS.map(([h, p]) => `<div class="tip"><h3>${h}</h3><p>${p}</p></div>`).join('') +
-  '<p class="ver">الأحاديث في التطبيق من صحيح البخاري ومسلم، ويُستحسن تعليمها للطفل مع شرح بسيط من المعلّم أو الشيخ.</p>';
+  '<p class="ver">الأحاديث في التطبيق هي «الأربعون النووية» للإمام النووي بنصها ومصادرها، ويُستحسن تعليمها للطفل مع شرح من المعلّم أو الشيخ.</p>';
 $('ptList').querySelectorAll('[data-vid]').forEach(b => b.onclick = () => parentGate('https://www.youtube.com/watch?v=' + SORO[+b.dataset.vid].id));
 
 // ===================== ROUTING =====================
@@ -1811,7 +1841,7 @@ const SUBJECTS = {
   ar: { title: 'عربي', tabs: [['ar-letters', 'أ', 'الحروف'], ['ar-harakat', 'بَ', 'الحركات'], ['ar-forms', 'ـبـ', 'مواضع الحرف'], ['ar-read', 'كَتَبَ', 'اقرأ'], ['ar-first', '🐰', 'أول حرف']] },
   en: { title: 'English', tabs: [['en-letters', 'A', 'Letters'], ['en-first', 'B', 'First letter'], ['en-case', 'Aa', 'Big & small'], ['en-math', '123', 'Math']] },
   mental: { title: 'حساب ذهني', tabs: [['mental', '⚡', 'حساب سريع'], ['abacus', SORO_ICON, 'العدّاد'], ['drills', '📝', 'تمارين العدّاد']] },
-  hadith: { title: 'الحديث', tabs: [['hadith', '📖', 'الأحاديث']] },
+  hadith: { title: 'الحديث', tabs: [['hadith', '📖', 'الأربعون النووية']] },
   deen: { title: 'أخلاقي', tabs: [['manners', '🌱', 'آداب وسلوك']] },
   math: { title: 'حساب', tabs: [['math-lessons', '📘', 'الدروس'], ['count', '١', 'عُدّ'], ['complete', '٢', 'أكمل'], ['neighbors', '٣', 'السابق واللاحق'], ['compare', '٤', 'أكبر وأصغر'], ['line', '٥', 'خط الأعداد']] }
 };

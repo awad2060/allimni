@@ -2,7 +2,7 @@
   "appId": "com.allimni.kids",
   "appName": "علّمني",
   "webDir": "www",
-  "backgroundColor": "#fff1e6",
+  "backgroundColor": "#f8f3e6",
   "android": {
     "allowMixedContent": false
   }

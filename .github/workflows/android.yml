@@ -33,7 +33,7 @@ jobs:
           sed -i 's#android:name=".MainActivity"#android:name=".MainActivity"\n            android:screenOrientation="portrait"#' android/app/src/main/AndroidManifest.xml
 
       - name: App icon and splash screen
-        run: npx capacitor-assets generate --android --iconBackgroundColor '#7b3fe4' --iconBackgroundColorDark '#7b3fe4' --splashBackgroundColor '#fff1e6' --splashBackgroundColorDark '#221a2c'
+        run: npx capacitor-assets generate --android --iconBackgroundColor '#0f5c4c' --iconBackgroundColorDark '#0f5c4c' --splashBackgroundColor '#f8f3e6' --splashBackgroundColorDark '#13231e'
 
       - name: Version number
         run: |

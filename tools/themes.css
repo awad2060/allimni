@@ -1,0 +1,36 @@
+/* Design options for «علّمني». Each one only overrides colour tokens and a few shapes;
+   the app picks one with <html data-look="calm"> or <html data-look="heritage">. «playful» is the current default. */
+
+/* ---------- 2) هادئ: calm, flat, soft neutrals ---------- */
+html[data-look="calm"] {
+  --bg: #f4f1ec; --paper: #fffdf9; --ink: #26313d; --muted: #6b7682; --line: #e2ddd4;
+  --brand: #2f6f8f; --blob: #e4ecef; --sun: #c8932d; --mid: #3f8f7b; --pink: #2f6f8f;
+  --ar: #c46f4f; --en: #4c7fa8; --math: #6b62a8; --mental: #3f8f8c; --hadith: #9a7a4e; --deen: #5a8f5f;
+  --shadow: 0 2px 0 rgba(38,49,61,.08);
+}
+html[data-look="calm"] body { background-image: none }
+html[data-look="calm"] .subj { border-radius: 18px }
+html[data-look="calm"] .subj .glyph { opacity: .9 }
+html[data-look="calm"] .btn, html[data-look="calm"] .choices button, html[data-look="calm"] .tabs a { border: 1px solid var(--line) }
+html[data-look="calm"] .welcome { background-image: none }
+
+/* ---------- 3) تراثي: deep green and gold, light geometric pattern ---------- */
+html[data-look="heritage"] {
+  --bg: #f8f3e6; --paper: #fffcf3; --ink: #1f3a32; --muted: #6a7a6f; --line: #e6dcc3;
+  --brand: #0f5c4c; --blob: #efe3c2; --sun: #c99a2e; --mid: #0f7a5f; --pink: #0f5c4c;
+  --ar: #b5562e; --en: #2a6a8a; --math: #0f5c4c; --mental: #6b4f8a; --hadith: #8a6a1f; --deen: #3e7a3a;
+  --shadow: 0 4px 0 rgba(31,58,50,.12);
+}
+html[data-look="heritage"] body {
+  background-image:
+    radial-gradient(circle at 50% 50%, transparent 0 11px, rgba(201,154,46,.10) 11.5px 12.5px, transparent 13px),
+    linear-gradient(45deg, transparent 47%, rgba(201,154,46,.08) 48% 52%, transparent 53%),
+    linear-gradient(-45deg, transparent 47%, rgba(201,154,46,.08) 48% 52%, transparent 53%);
+  background-size: 36px 36px; background-attachment: fixed;
+}
+html[data-look="heritage"] h1, html[data-look="heritage"] .wtitle { color: var(--brand) }
+html[data-look="heritage"] .subj { border-radius: 22px 22px 22px 22px; box-shadow: inset 0 0 0 3px rgba(255,255,255,.22), var(--shadow) }
+html[data-look="heritage"] .dedication { border: 2px solid var(--sun) }
+html[data-look="heritage"] .score { background: var(--sun) !important; color: #1f3a32 !important }
+html[data-look="heritage"] .logo, html[data-look="heritage"] .wlogo { background: var(--brand) }
+html[data-look="heritage"] .welcome { background-image: radial-gradient(circle at 100% 0, var(--blob) 0 160px, transparent 161px), radial-gradient(circle at 0 100%, rgba(15,92,76,.15) 0 180px, transparent 181px) }
