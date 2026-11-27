@@ -25,6 +25,10 @@ if not sec:
 lines = [mm.group(2).strip() for raw in sec.group(1).splitlines()
          if (mm := m.LINE_RE.match(raw)) and mm.group(1) == "صوت" and mm.group(2).strip()]
 s = m.load_settings()
+vfile = HERE / "voice.json"   # app-specific model (e.g. eleven_v4)
+if vfile.exists():
+    s["model_id"] = json.loads(vfile.read_text(encoding="utf-8-sig")).get("model_id") or s["model_id"]
+print("الموديل:", s["model_id"])
 pcm = bytearray(m.silence(0.3))
 for ln in lines:
     print("🔊", ln)

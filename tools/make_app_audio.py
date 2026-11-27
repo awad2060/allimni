@@ -64,6 +64,7 @@ def main():
     ap.add_argument("--only", type=int, default=0, help="أول كام مقطع ناقص بس")
     ap.add_argument("--group", default="", help="اسم الجزء زي ما هو في clips.json")
     ap.add_argument("--redo", default="", help="نص مقطع تعيد عمله")
+    ap.add_argument("--redo-all", action="store_true", help="يعيد كل المقاطع (مثلاً بعد تغيير الموديل)")
     args = ap.parse_args()
 
     clips = json.loads((HERE / "clips.json").read_text(encoding="utf-8-sig"))
@@ -79,6 +80,9 @@ def main():
         clips = [c for c in clips if c["group"] == args.group]
     if args.redo:
         clips = [c for c in clips if c["text"] == args.redo]
+        for c in clips:
+            manifest.pop(c["key"], None)
+    if args.redo_all:
         for c in clips:
             manifest.pop(c["key"], None)
     todo = [c for c in clips if not (c["key"] in manifest and (AUDIO / manifest[c["key"]]).exists())]
@@ -104,6 +108,10 @@ def main():
         return
 
     s = m.load_settings()
+    vfile = HERE / "voice.json"   # app-specific model (e.g. eleven_v4)
+    if vfile.exists():
+        s["model_id"] = json.loads(vfile.read_text(encoding="utf-8-sig")).get("model_id") or s["model_id"]
+    print("الموديل:", s["model_id"])
     for n, c in enumerate(todo, 1):
         text = spoken(c)
         print(f"[{n}/{len(todo)}] {text}")

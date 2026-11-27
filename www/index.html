@@ -10,7 +10,7 @@
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
-<script>window.CLIPS_EMBED = {"ar:أحسنت": "vf22600ce208a.mp3", "en:Great job": "v298fc22542cc.mp3", "ar:__opening": "opening.wav", "ar:برافو عليك": "v5893c76910fb.mp3", "ar:شاطر": "v7fc01f69991b.mp3", "ar:ممتاز": "vc4c0e3b58a3c.mp3", "ar:هايل يا بطل": "v3dca937b1764.mp3", "en:Well done": "v4d093d498eed.mp3", "en:Excellent": "v80f56a271c70.mp3", "ar:حاول تاني": "v434a873756b3.mp3", "ar:فكّر تاني، إنت تقدر": "v71863d1e67c5.mp3", "en:Try again": "v958f635c578d.mp3"};</script>
+<script>window.CLIPS_EMBED = {"ar:__opening": "opening.wav", "ar:أحسنت": "vf22600ce208a.mp3", "ar:برافو عليك": "v5893c76910fb.mp3", "ar:شاطر": "v7fc01f69991b.mp3", "ar:ممتاز": "vc4c0e3b58a3c.mp3", "ar:هايل يا بطل": "v3dca937b1764.mp3", "en:Great job": "v298fc22542cc.mp3", "en:Well done": "v4d093d498eed.mp3", "en:Excellent": "v80f56a271c70.mp3", "ar:حاول تاني": "v434a873756b3.mp3", "ar:فكّر تاني، إنت تقدر": "v71863d1e67c5.mp3", "en:Try again": "v958f635c578d.mp3"};</script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <style>
 /* Layout: home with three subject cards; each subject = tab strip of activities + one panel at a time */
@@ -138,6 +138,21 @@ h1 { margin: 0; font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 800 }
 .wsub { margin: 0; font-size: 1.3rem; font-weight: 800; color: var(--muted) }
 .wstart { margin-top: 18px; border: 0; border-radius: 999px; padding: 14px 44px; background: var(--mid); color: #fff; font: 800 1.7rem var(--font); box-shadow: var(--shadow); cursor: pointer }
 .wded { margin: 18px 0 0; color: var(--muted); font-size: 1rem }
+
+/* math lessons (graded like a reading primer: learn, then quiz, then review) */
+.mlex { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px }
+.mlcard { background: var(--paper); border-radius: 20px; box-shadow: var(--shadow); padding: 10px; text-align: center; display: flex; flex-direction: column; gap: 4px; min-width: 0 }
+.mlcard b { font-size: clamp(2.2rem, 10vw, 3rem); line-height: 1.2; color: var(--acc) }
+.mlcard span { font-size: 1.25rem; line-height: 1.5; word-break: break-all }
+.mlcard.wide { grid-column: 1 / -1 }
+.mlq { background: var(--paper); border-radius: 26px; box-shadow: var(--shadow); padding: 16px; text-align: center; font-size: clamp(2.2rem, 10vw, 3.4rem); font-weight: 800; line-height: 1.5 }
+.mlq .pics { display: block; font-size: clamp(1.6rem, 7vw, 2.4rem); line-height: 1.6; letter-spacing: 2px; word-break: break-all }
+.mlq .gone { opacity: .3; text-decoration: line-through }
+.mlq .blank { width: 1.1em; height: 1.1em; vertical-align: -0.2em }
+.mlq small { display: block; font-size: 1.2rem; color: var(--muted); font-weight: 700 }
+.choices.words button { font-size: clamp(1.2rem, 5vw, 1.6rem); line-height: 1.4; padding: 14px 4px }
+.teacher { margin: 0; background: color-mix(in srgb, var(--mid) 10%, var(--paper)); border-inline-start: 4px solid var(--mid); border-radius: 12px; padding: 10px 14px; font-size: 1rem; line-height: 1.7 }
+.teacher b { color: var(--mid) }
 
 /* harakat, letter forms, reading */
 .tabs.many { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr) }
@@ -268,7 +283,7 @@ button:disabled { cursor: default }
     <div class="subjects">
       <a class="subj ar" href="#ar-letters"><span class="glyph">أ ب ت</span><span><span class="name">عربي</span><br><span class="what">الحروف والحركات والقراءة</span><br><span class="stars" id="st-ar">★ ٠</span></span></a>
       <a class="subj en" href="#en-letters" lang="en"><span class="glyph">A B C</span><span><span class="name">English</span><br><span class="what">Letters · Big &amp; small</span><br><span class="stars" id="st-en">★ 0</span></span></a>
-      <a class="subj math" href="#count"><span class="glyph">١ ٢ ٣</span><span><span class="name">حساب</span><br><span class="what">العدّ، السابق واللاحق، المقارنة</span><br><span class="stars" id="st-math">★ ٠</span></span></a>
+      <a class="subj math" href="#math-lessons"><span class="glyph">١ ٢ ٣</span><span><span class="name">حساب</span><br><span class="what">دروس بالترتيب: العدّ والجمع والطرح</span><br><span class="stars" id="st-math">★ ٠</span></span></a>
     </div>
     <div class="dedication">
       <span class="k">صدقة جارية</span>
@@ -415,6 +430,28 @@ button:disabled { cursor: default }
       <button data-digits="en" aria-pressed="false">123</button>
     </div>
   </div>
+
+  <section class="panel" id="p-math-lessons" hidden>
+    <div class="tag">الدروس</div>
+    <div class="chips" id="mlLevels" role="group" aria-label="الدرس"></div>
+    <p class="rule" id="mlRule"></p>
+    <div class="settings">
+      <div class="seg" role="group" aria-label="طريقة التمرين">
+        <button data-mlmode="learn" aria-pressed="true">اتعلّم</button>
+        <button data-mlmode="quiz" aria-pressed="false">اختبر نفسك</button>
+      </div>
+    </div>
+    <div id="mlLearn" class="panel">
+      <div class="mlex" id="mlEx"></div>
+      <p class="teacher" id="mlNote"></p>
+    </div>
+    <div id="mlQuiz" class="panel" hidden>
+      <div class="mlq" id="mlQ"></div>
+      <div class="choices" id="mlChoices"></div>
+      <div class="msg" id="mlMsg"></div>
+      <div class="tools"><button class="btn go" id="mlNext">سؤال جديد</button></div>
+    </div>
+  </section>
 
   <section class="panel" id="p-count" hidden>
     <div class="tag">عُدّ</div>
@@ -1025,11 +1062,101 @@ nl.addEventListener('keydown', e => {
 $('nlPrev').onclick = () => setLine(nlPos - 1);
 $('nlNext').onclick = () => setLine(nlPos + 1);
 
+// ===================== MATH LESSONS (step by step, each builds on the one before, then review) =====================
+const pics = (n, p, cls = '') => n ? `<span class="pics ${cls}">${p.repeat(n)}</span>` : '<span class="pics">🍽️</span>';
+const BL = '<span class="blank"></span>';
+const MQ = {
+  // each returns { q: question html, a: solved html, choices, right, words? }
+  count(lo, hi) {
+    const n = rand(lo, hi), p = PICS[rand(0, PICS.length - 1)];
+    return { q: `<small>عُدّ الصور</small>${pics(n, p)}`, a: `${pics(n, p)}${fmt(n)}`, right: n, choices: numberOptions(n, Math.max(0, lo - 2), hi + 2) };
+  },
+  zero() {
+    const n = Math.random() < .5 ? 0 : rand(1, 3), p = '🍎';
+    return { q: `<small>كام تفاحة في الطبق؟</small>${pics(n, p)}`, a: `${pics(n, p)}${fmt(n)}`, right: n, choices: shuffle([0, 1, 2, 3].filter(x => x !== n).slice(0, 3).concat(n)) };
+  },
+  seq(lo, hi) {
+    const a = rand(lo, Math.max(lo, hi - 2)), nums = [a, a + 1, a + 2], b = rand(0, 2);
+    const show = i => i === b ? BL : fmt(nums[i]);
+    return { q: `<small>إيه الرقم الناقص؟</small>${[0, 1, 2].map(show).join(' ، ')}`, a: nums.map(fmt).join(' ، '), right: nums[b], choices: numberOptions(nums[b], Math.max(0, lo - 1), hi + 2, nums) };
+  },
+  nb(lo, hi) {
+    const n = rand(lo + 1, hi - 1), prev = Math.random() < .5, r = prev ? n - 1 : n + 1;
+    return { q: `<small>إيه الرقم ${prev ? 'السابق' : 'اللاحق'} لـ</small>${fmt(n)}`, a: `${fmt(n - 1)} ← ${fmt(n)} ← ${fmt(n + 1)}`, right: r, choices: numberOptions(r, Math.max(0, lo - 1), hi + 1, [n]) };
+  },
+  cmp(lo, hi) {
+    const a = rand(lo, hi), b = Math.random() < .2 ? a : rand(lo, hi), r = a > b ? 'أكبر من' : a < b ? 'أصغر من' : 'يساوي';
+    return { q: `${fmt(a)} ${BL} ${fmt(b)}`, a: `${fmt(a)} ${r} ${fmt(b)}`, right: r, choices: ['أكبر من', 'يساوي', 'أصغر من'], words: true };
+  },
+  add(lo, hi) {
+    const a = rand(1, hi - 1), b = rand(1, hi - a), p = PICS[rand(0, PICS.length - 1)];
+    return { q: `${pics(a, p)}+${pics(b, p)}${fmt(a)} + ${fmt(b)} = ${BL}`, a: `${fmt(a)} + ${fmt(b)} = ${fmt(a + b)}`, right: a + b, choices: numberOptions(a + b, 0, hi + 2) };
+  },
+  sub(lo, hi) {
+    const a = rand(2, hi), b = rand(1, a - 1), p = PICS[rand(0, PICS.length - 1)];
+    return { q: `<span class="pics">${p.repeat(a - b)}<span class="gone">${p.repeat(b)}</span></span>${fmt(a)} − ${fmt(b)} = ${BL}`, a: `${fmt(a)} − ${fmt(b)} = ${fmt(a - b)}`, right: a - b, choices: numberOptions(a - b, 0, hi) };
+  },
+  tens() {
+    const k = rand(1, 8), nums = [k, k + 1, k + 2].map(x => x * 10), b = rand(0, 2), r = nums[b];
+    const opts = new Set([r]); while (opts.size < 4) opts.add(rand(1, 10) * 10);
+    return { q: `<small>العدّ بالعشرات</small>${nums.map((x, i) => i === b ? BL : fmt(x)).join(' ، ')}`, a: nums.map(fmt).join(' ، '), right: r, choices: shuffle([...opts]) };
+  }
+};
+const ML = [
+  { name: '١ لـ ٥', lo: 1, hi: 5, kinds: ['count'], cards: true, rule: 'كل رقم ليه عدد من الحاجات. بنعدّ بصباعنا حاجة حاجة: واحد، اتنين، تلاتة، أربعة، خمسة.', note: 'خلّي الطفل يعدّ حاجات حقيقية زي المكعبات والأقلام قبل الشاشة، ويشاور بصباعه على كل حاجة وهو بيعدّ.' },
+  { name: '٦ لـ ١٠', lo: 6, hi: 10, kinds: ['count'], cards: true, rule: 'نكمّل العدّ لحد عشرة: ستة، سبعة، تمانية، تسعة، عشرة. عشرة = صوابع الإيدين الاتنين.', note: 'راجعوا من ١ لـ ٥ كل يوم قبل الدرس الجديد. المراجعة اليومية أساس الطريقة.' },
+  { name: 'الصفر', lo: 0, hi: 3, kinds: ['zero'], cards: true, rule: 'الصفر ٠ معناه <b>مفيش حاجة خالص</b>. الطبق الفاضي فيه صفر تفاح.', note: 'اسأل الطفل عن حاجات مش موجودة: «كام فيل في الأوضة؟»، عشان يحس بمعنى الصفر.' },
+  { name: 'الترتيب', lo: 1, hi: 10, kinds: ['seq'], rule: 'الأرقام ماشية ورا بعض بالترتيب، وكل رقم <b>أكبر من اللي قبله بواحد</b>.', note: 'عدّوا مع بعض بصوت عالي من ١ لـ ١٠، وبعدين بالعكس من ١٠ لـ ١.' },
+  { name: 'السابق واللاحق', lo: 1, hi: 10, kinds: ['nb'], rule: '<b>السابق</b> هو اللي قبل الرقم (أقل بواحد)، و<b>اللاحق</b> هو اللي بعده (أكبر بواحد).', note: 'استخدموا تبويب «خط الأعداد» واسحبوا الخط مع بعض لحد ما الفكرة تثبت.' },
+  { name: 'أكبر وأصغر', lo: 1, hi: 10, kinds: ['cmp'], rule: 'بنقارن رقمين: مين <b>أكبر</b>؟ مين <b>أصغر</b>؟ ولا هما <b>زي بعض</b>؟', note: 'قارنوا مجموعتين حقيقيتين الأول (٣ أقلام و٥ أقلام)، وبعدين الأرقام لوحدها.' },
+  { name: '١١ لـ ٢٠', lo: 11, hi: 20, kinds: ['count', 'seq'], cards: true, rule: '١١ يعني <b>عشرة وواحد</b>، ١٢ يعني عشرة واتنين… لحد ٢٠ يعني عشرتين.', note: 'اربطوا العشرة بصوابع الإيدين، والزيادة بصوابع حد تاني.' },
+  { name: 'الجمع', lo: 1, hi: 10, kinds: ['add'], rule: 'الجمع <b>+</b> معناه بنحط الحاجات على بعض ونعدّهم كلهم.', note: 'ابدأ بالجمع بالحاجات الحقيقية، وبعدين بالصور، وبعدين بالأرقام بس.' },
+  { name: 'الطرح', lo: 1, hi: 10, kinds: ['sub'], rule: 'الطرح <b>−</b> معناه بناخد حاجات ونعدّ اللي فاضل.', note: 'مثّلوها بالحاجات: معاك ٥ بلي، إديت أخوك ٢، فاضل معاك كام؟' },
+  { name: 'العشرات', lo: 10, hi: 100, kinds: ['tens'], rule: 'بنعدّ بالعشرات: ١٠، ٢٠، ٣٠… لحد ١٠٠.', note: 'اعملوا رُبط من ١٠ أعواد وعدّوها رُبطة رُبطة.' },
+  { name: 'مراجعة', review: true, rule: 'أسئلة من كل الدروس اللي فاتت.', note: 'المراجعة اليومية أهم من الدرس الجديد. متنقلوش لدرس جديد غير لما الطفل يحل المراجعة بسهولة.' }
+];
+const MLS = { lv: 0, mode: 'learn' };
+function mlMake(L) {
+  if (L.review) { const pool = ML.slice(0, -1); L = pool[rand(0, pool.length - 1)] }
+  const kind = L.kinds[rand(0, L.kinds.length - 1)];
+  return MQ[kind](L.lo, L.hi);
+}
+function mlDraw() {
+  const L = ML[MLS.lv];
+  [...$('mlLevels').children].forEach((b, i) => b.setAttribute('aria-pressed', i === MLS.lv));
+  $('mlRule').innerHTML = L.rule;
+  $('mlNote').innerHTML = '<b>للمعلّم والآباء:</b> ' + L.note;
+  const ex = $('mlEx'); ex.innerHTML = '';
+  if (L.cards) {
+    for (let n = L.lo; n <= L.hi; n++) ex.insertAdjacentHTML('beforeend', `<div class="mlcard"><b>${fmt(n)}</b><span>${n ? '🍎'.repeat(Math.min(n, 10)) + (n > 10 ? '<br>' + '🍊'.repeat(n - 10) : '') : '🍽️'}</span></div>`);
+  } else {
+    for (let i = 0; i < 4; i++) ex.insertAdjacentHTML('beforeend', `<div class="mlcard wide"><span style="font-size:1.6rem;font-weight:800">${mlMake(L).a}</span></div>`);
+  }
+  $('mlLearn').hidden = MLS.mode !== 'learn'; $('mlQuiz').hidden = MLS.mode !== 'quiz';
+  if (MLS.mode === 'quiz') mlRound();
+}
+function mlRound() {
+  const Q = mlMake(ML[MLS.lv]);
+  $('mlQ').innerHTML = Q.q; say($('mlMsg'), '');
+  $('mlChoices').classList.toggle('words', !!Q.words);
+  renderChoices($('mlChoices'), Q.choices, v => {
+    if (v === Q.right) { $('mlQ').innerHTML = Q.a; say($('mlMsg'), 'برافو! ★'); addStar(); setTimeout(mlRound, 1800); return true }
+    say($('mlMsg'), 'لأ… عدّ تاني بالراحة', true); return false;
+  }, Q.words ? (x => x) : fmt);
+}
+ML.forEach((L, i) => { const b = document.createElement('button'); b.textContent = L.name; b.onclick = () => { MLS.lv = i; mlDraw() }; $('mlLevels').appendChild(b) });
+document.querySelectorAll('[data-mlmode]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-mlmode]').forEach(x => x.setAttribute('aria-pressed', x === b));
+  MLS.mode = b.dataset.mlmode; mlDraw();
+}));
+$('mlNext').onclick = mlRound;
+mlDraw();
+
 // ===================== ROUTING =====================
 const SUBJECTS = {
   ar: { title: 'عربي', tabs: [['ar-letters', 'أ', 'الحروف'], ['ar-harakat', 'بَ', 'الحركات'], ['ar-forms', 'ـبـ', 'مواضع الحرف'], ['ar-read', 'كَتَبَ', 'اقرأ'], ['ar-first', '🐰', 'أول حرف']] },
   en: { title: 'English', tabs: [['en-letters', 'A', 'Letters'], ['en-first', 'B', 'First letter'], ['en-case', 'Aa', 'Big & small']] },
-  math: { title: 'حساب', tabs: [['count', '١', 'عُدّ'], ['complete', '٢', 'أكمل'], ['neighbors', '٣', 'السابق واللاحق'], ['compare', '٤', 'أكبر وأصغر'], ['line', '٥', 'خط الأعداد']] }
+  math: { title: 'حساب', tabs: [['math-lessons', '📘', 'الدروس'], ['count', '١', 'عُدّ'], ['complete', '٢', 'أكمل'], ['neighbors', '٣', 'السابق واللاحق'], ['compare', '٤', 'أكبر وأصغر'], ['line', '٥', 'خط الأعداد']] }
 };
 const ROUTES = {}; for (const [s, d] of Object.entries(SUBJECTS)) d.tabs.forEach(t => ROUTES[t[0]] = s);
 let curSub = null;
@@ -1041,7 +1168,7 @@ function route() {
   document.body.dataset.sub = sub || '';
   $('homeBtn').hidden = cur === 'home';
   $('logo').hidden = !$('homeBtn').hidden;
-  $('mathSettings').hidden = sub !== 'math' || cur === 'line';
+  $('mathSettings').hidden = sub !== 'math' || cur === 'line' || cur === 'math-lessons';
   $('appTitle').textContent = sub ? SUBJECTS[sub].title : cur === 'about' ? 'عن التطبيق' : cur === 'studio' ? 'استوديو الأصوات' : 'علّمني';
   $('appTitle').lang = sub === 'en' ? 'en' : 'ar';
   const tabs = $('tabs'); tabs.hidden = !sub;
@@ -1065,7 +1192,7 @@ function bindSeg(attr, apply) {
 }
 bindSeg('max', v => { S.max = +v; allRounds() });
 bindSeg('ask', v => { S.ask = v; newRound() });
-bindSeg('digits', v => { S.digits = v; store.set('digits', v); showStars(); allRounds(); buildLine() });
+bindSeg('digits', v => { S.digits = v; store.set('digits', v); showStars(); allRounds(); buildLine(); if (typeof mlDraw === 'function') mlDraw() });
 function drawSound() { $('soundBtn').textContent = S.sound ? '🔊' : '🔇'; $('soundBtn').setAttribute('aria-pressed', S.sound) }
 $('soundBtn').onclick = () => { S.sound = !S.sound; store.set('sound', S.sound); if (!S.sound) try { speechSynthesis.cancel() } catch {} drawSound() };
 drawSound();
