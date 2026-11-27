@@ -150,8 +150,8 @@ h1 { margin: 0; font-size: clamp(1.6rem, 6vw, 2.2rem); font-weight: 800 }
 .heaven, .earth { position: relative; width: 100% }
 .heaven { height: 76px } .earth { height: 182px }
 .bead { position: absolute; left: calc(50% - 29px); z-index: 1; width: 58px; height: 32px; border: 0; border-radius: 50%; cursor: grab; touch-action: none;
-  background: radial-gradient(circle at 35% 30%, #ffffffaa 0 12%, transparent 13%), var(--bead, #e8693a); box-shadow: inset 0 -5px 0 rgba(0,0,0,.2); transition: top .18s ease-out, transform .12s }
-.bead.five { --bead: #7b3fe4 }
+  background: radial-gradient(circle at 35% 30%, #ffffffaa 0 12%, transparent 13%), var(--bead, #b5562e); box-shadow: inset 0 -5px 0 rgba(0,0,0,.2); transition: top .18s ease-out, transform .12s }
+.bead.five { --bead: #c99a2e }
 .bead:active { transform: scale(.94) }
 .beam { position: relative; z-index: 2; width: 100%; height: 10px; background: #3a2b4a; border-radius: 4px; margin: 2px 0 }
 .beam i { position: absolute; left: calc(50% - 4px); top: 1px; width: 8px; height: 8px; border-radius: 50%; background: #fff1e6 }
@@ -176,6 +176,12 @@ details.tj { background: var(--paper); border-radius: 18px; box-shadow: var(--sh
 details.tj summary { cursor: pointer; font-weight: 800; font-size: 1.2rem; padding: 10px 0; color: var(--acc) }
 details.tj .ex { font-size: 1.5rem; line-height: 2; font-weight: 700; color: var(--ink) }
 details.tj p { margin: 4px 0 10px }
+.bayt { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 18px; background: var(--paper); border-radius: 18px; box-shadow: var(--shadow); padding: 10px 16px; font-size: clamp(1.05rem, 4.4vw, 1.35rem); line-height: 1.9; font-weight: 700; color: var(--ink) }
+.bayt .n { grid-column: 1 / -1; color: var(--gold); font-size: .85rem; line-height: 1.2 }
+.bayt .b { text-align: left }
+.bayt .hid { filter: blur(7px); cursor: pointer; user-select: none; transition: filter .2s }
+@media (max-width: 440px) { .bayt { grid-template-columns: 1fr } .bayt .b { text-align: left; padding-inline-start: 1.5em } }
+.chips button.ok::after { content: " ✓"; color: var(--mid) }
 
 /* أخلاقي: hadith + manners, parents corner */
 .subjects { grid-template-columns: repeat(2, 1fr) }
@@ -572,7 +578,19 @@ button:disabled { cursor: default }
       <div class="seg" role="group" aria-label="القسم">
         <button data-tjm="learn" aria-pressed="true">الأحكام</button>
         <button data-tjm="quiz" aria-pressed="false">إيه الحكم؟</button>
+        <button data-tjm="tuhfa" aria-pressed="false">تحفة الأطفال</button>
       </div>
+    </div>
+    <div id="tfBox" class="panel" hidden>
+      <p class="rule">متن «تحفة الأطفال والغلمان في تجويد القرآن» للشيخ سليمان الجمزوري: ٦١ بيت في ١٠ أبواب. احفظيه باب باب، وسمّعي لنفسك قبل ما تنتقلي للباب اللي بعده.</p>
+      <div class="chips" id="tfParts"></div>
+      <p class="note" id="tfProg"></p>
+      <div class="settings"><div class="seg" role="group" aria-label="طريقة الحفظ">
+        <button data-tfm="read" aria-pressed="true">اقرأ</button>
+        <button data-tfm="test" aria-pressed="false">سمّع نفسك</button>
+      </div></div>
+      <div class="hds" id="tfVerses"></div>
+      <div class="tools"><button class="btn go" id="tfDone">حفظت الباب ده ✓</button></div>
     </div>
     <div id="tjList" class="hds"></div>
     <div id="tjQuiz" class="panel" hidden>
@@ -1750,9 +1768,31 @@ function tjDraw() {
     const head = r.g !== last ? `<h3 style="margin:8px 4px 0;color:var(--muted)">${(last = r.g)}</h3>` : '';
     return head + `<details class="tj"><summary>${r.n}</summary><p>${r.d}</p>${r.ex.length ? `<div class="ex">${r.ex.map(e => '﴿' + e + '﴾').join(' · ')}</div>` : ''}<p class="teacher"><b>للطفل:</b> ${r.tip}</p></details>`;
   }).join('');
-  $('tjList').hidden = TJ.mode !== 'learn'; $('tjQuiz').hidden = TJ.mode !== 'quiz';
+  $('tjList').hidden = TJ.mode !== 'learn'; $('tjQuiz').hidden = TJ.mode !== 'quiz'; $('tfBox').hidden = TJ.mode !== 'tuhfa';
   if (TJ.mode === 'quiz') tjRound();
+  if (TJ.mode === 'tuhfa') tfDraw();
 }
+// تحفة الأطفال: memorise one chapter at a time
+const TUH = { part: 0, mode: 'read', done: store.get('tuhfaDone', []) };
+function tfDraw() {
+  const parts = window.TUHFA || [];
+  if (!parts.length) { $('tfVerses').innerHTML = '<p class="note">المتن مش موجود في النسخة دي.</p>'; return }
+  $('tfParts').innerHTML = parts.map((p, i) => `<button data-tf="${i}" aria-pressed="${i === TUH.part}" class="${TUH.done.includes(i) ? 'ok' : ''}">${p.title}</button>`).join('');
+  $('tfParts').querySelectorAll('[data-tf]').forEach(b => b.onclick = () => { TUH.part = +b.dataset.tf; tfDraw() });
+  $('tfProg').textContent = `حفظتي ${fmt(TUH.done.length)} من ${fmt(parts.length)} أبواب`;
+  const p = parts[TUH.part];
+  $('tfVerses').innerHTML = p.verses.map(v => `<div class="bayt"><span class="n">(${fmt(v.n)})</span><span class="a">${v.a}</span><span class="b${TUH.mode === 'test' ? ' hid' : ''}" title="دوسي عشان يظهر">${v.b}</span></div>`).join('');
+  $('tfVerses').querySelectorAll('.hid').forEach(s => s.onclick = () => s.classList.remove('hid'));
+  $('tfDone').textContent = TUH.done.includes(TUH.part) ? '✓ الباب ده محفوظ' : 'حفظت الباب ده ✓';
+}
+$('tfDone').onclick = () => {
+  if (!TUH.done.includes(TUH.part)) { TUH.done.push(TUH.part); store.set('tuhfaDone', TUH.done); say($('tjMsg'), '') }
+  const n = (window.TUHFA || []).length; if (TUH.part < n - 1) TUH.part++;
+  tfDraw(); $('tfBox').scrollIntoView({ block: 'start' });
+};
+document.querySelectorAll('[data-tfm]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-tfm]').forEach(x => x.setAttribute('aria-pressed', x === b)); TUH.mode = b.dataset.tfm; tfDraw();
+}));
 function tjRound() {
   const pool = TAJ.filter(r => r.ex.length), r = pool[rand(0, pool.length - 1)], ex = r.ex[rand(0, r.ex.length - 1)];
   const same = pool.filter(x => x !== r && x.g === r.g), other = pool.filter(x => x !== r && x.g !== r.g);

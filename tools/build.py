@@ -30,6 +30,14 @@ if arb_file.exists():
     for it in arb:
         it["text"] = re.sub(r"\s*\((?:رواه|حديث)[^)]*\)\.?", "", it["text"]).strip()
     body = "<script>window.ARBAEEN = " + json.dumps(arb, ensure_ascii=False) + ";</script>\n" + body
+# تحفة الأطفال (tools/tuhfa.json from get_tuhfa.py), without the decorative tatweel
+tf_file = Path(__file__).resolve().parent / "tuhfa.json"
+if tf_file.exists():
+    tf = json.loads(tf_file.read_text(encoding="utf-8-sig"))
+    for p in tf:
+        for v in p["verses"]:
+            v["a"], v["b"] = v["a"].replace("ـ", "").strip(), v["b"].replace("ـ", "").strip()
+    body = "<script>window.TUHFA = " + json.dumps(tf, ensure_ascii=False) + ";</script>\n" + body
 head = (SRC / "head.html").read_text(encoding="utf-8")
 tail = (SRC / "tail.html").read_text(encoding="utf-8")
 html = head + "\n" + body + "\n" + tail
